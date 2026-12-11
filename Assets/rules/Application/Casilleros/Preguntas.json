@@ -1,0 +1,149 @@
+{
+  "preguntas": [
+    {
+      "texto": "¿Cuál no es un motor de videojuegos?",
+      "opciones": ["Godot", "Unity", "Pupo3d", "Unreal"],
+      "indiceCorrecta": 2
+    },
+    {
+      "texto": "¿Dónde queda la UNAHUR?",
+      "opciones": ["Hurlingham", "Morón", "Haedo", "Ituzaingó"],
+      "indiceCorrecta": 0
+    },
+    {
+      "texto": "¿Qué lenguaje se utiliza principalmente para programar en Unity?",
+      "opciones": ["Python", "C#", "Java", "PHP"],
+      "indiceCorrecta": 1
+    },
+    {
+      "texto": "¿Qué significa NPC en videojuegos?",
+      "opciones": ["Non-Playable Character", "New Player Controller", "Next Playable Character", "Normal Player Code"],
+      "indiceCorrecta": 0
+    },
+    {
+      "texto": "¿Quién creó en 1931 el Baffle Ball?",
+      "opciones": ["David Gottlieb", "Ralph Baer", "Nolan Bushnell", "Harry Mabs"],
+      "indiceCorrecta": 0
+    },
+    {
+      "texto": "¿En qué universidad estudiaban los creadores del juego SpaceWar!?",
+      "opciones": ["Harvard", "Stanford", "MIT", "Princeton"],
+      "indiceCorrecta": 2
+    },
+    {
+      "texto": "¿Cómo se llamó la famosa empresa fundada por Nolan Bushnell y Ted Dabney?",
+      "opciones": ["Nintendo", "Atari", "Sega", "Bally"],
+      "indiceCorrecta": 1
+    },
+    {
+      "texto": "¿Qué inventó Harry Mabs que salvó a la industria del pinball?",
+      "opciones": ["El tilt", "Los flippers", "El monedero", "Las luces LED"],
+      "indiceCorrecta": 1
+    },
+    {
+      "texto": "¿Cómo se llamaba la primera computadora científica que funcionó en Argentina?",
+      "opciones": ["Clementina", "Matilda", "Eniac", "Clemendin"],
+      "indiceCorrecta": 0
+    },
+    {
+      "texto": "¿Qué es un motor de videojuegos?",
+      "opciones": [
+        "Un programa que permite crear videojuegos",
+        "Una consola para jugar",
+        "Un tipo de joystick",
+        "Un lenguaje de programación"
+      ],
+      "indiceCorrecta": 0
+    },
+    {
+      "texto": "¿Qué significa la sigla FPS en el desarrollo de videojuegos?",
+      "opciones": [
+        "Fast Player System",
+        "Frames Per Second",
+        "First Program Software",
+        "Full Power Screen"
+      ],
+      "indiceCorrecta": 1
+    },
+    {
+      "texto": "¿Para qué sirve un Game Designer?",
+      "opciones": [
+        "Diseñar las reglas y mecánicas del juego",
+        "Reparar computadoras",
+        "Vender videojuegos",
+        "Fabricar consolas"
+      ],
+      "indiceCorrecta": 0
+    },
+    {
+      "texto": "¿Qué es un bug en programación?",
+      "opciones": [
+        "Un personaje del juego",
+        "Un error en el programa",
+        "Un tipo de consola",
+        "Una herramienta de dibujo"
+      ],
+      "indiceCorrecta": 1
+    },
+    {
+      "texto": "¿Para qué sirve un lenguaje de programación?",
+      "opciones": [
+        "Para comunicarse con una computadora mediante instrucciones",
+        "Para mejorar la conexión a internet",
+        "Para diseñar muebles",
+        "Para reproducir música"
+      ],
+      "indiceCorrecta": 0
+    },
+    {
+      "texto": "¿Qué es un sprite en el desarrollo de videojuegos?",
+      "opciones": [
+        "Una imagen o gráfico utilizado en un juego",
+        "Un tipo de procesador",
+        "Un lenguaje de programación",
+        "Una consola portátil"
+      ],
+      "indiceCorrecta": 0
+    },
+    {
+      "texto": "¿Qué significa la sigla IA?",
+      "opciones": [
+        "Internet Avanzado",
+        "Inteligencia Artificial",
+        "Interfaz Automática",
+        "Información Analógica"
+      ],
+      "indiceCorrecta": 1
+    },
+    {
+      "texto": "¿Para qué sirve una variable en programación?",
+      "opciones": [
+        "Para almacenar datos",
+        "Para apagar la computadora",
+        "Para dibujar personajes",
+        "Para conectar un joystick"
+      ],
+      "indiceCorrecta": 0
+    },
+    {
+      "texto": "¿Qué es un prototipo de videojuego?",
+      "opciones": [
+        "Una versión inicial para probar ideas y mecánicas",
+        "La versión final del juego",
+        "Una consola de prueba",
+        "Un videojuego antiguo"
+      ],
+      "indiceCorrecta": 0
+    },
+    {
+      "texto": "¿Qué es el código fuente de un videojuego?",
+      "opciones": [
+        "Las instrucciones escritas por los programadores",
+        "La música del videojuego",
+        "Los dibujos de los personajes",
+        "El manual de instrucciones"
+      ],
+      "indiceCorrecta": 0
+    }
+  ]
+}
