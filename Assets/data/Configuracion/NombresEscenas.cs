@@ -6,6 +6,7 @@ public static class NombresEscenas
     public const string JuegoRed = "JuegoRed";
     public const string Victoria = "Victoria";
     public const string Configuracion = "Configuracion";
+    public const string LobbyMultijugador = "LobbyMultijugador";
     public const string Reglas = "Reglas";
     public const string Lobby = "Lobby";
     public const string Salas = "Salas";

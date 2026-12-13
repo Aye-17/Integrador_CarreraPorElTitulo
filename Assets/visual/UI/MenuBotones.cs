@@ -59,6 +59,7 @@ public class MenuBotones : MonoBehaviour
     public void IniciarJuego() { SceneManager.LoadScene(NombresEscenas.Juego); }
     public void SalirDelJuego() { SceneManager.LoadScene(NombresEscenas.Menu); }
     public void AbrirConfiguracion() { SceneManager.LoadScene(NombresEscenas.Configuracion); }
+    public void AbrirConfiguracionMultijugador() { SceneManager.LoadScene(NombresEscenas.LobbyMultijugador); }
     public void AbrirReglas() { SceneManager.LoadScene(NombresEscenas.Reglas); }
     public void ConectarMultijugador() { SceneManager.LoadScene(NombresEscenas.Lobby); }
     public void ConectarCreacionDeSalas() { SceneManager.LoadScene(NombresEscenas.Salas); }

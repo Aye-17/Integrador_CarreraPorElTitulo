@@ -71,10 +71,20 @@ public class EscenaPartida
 
     public void EnfocarCamara(int indice)
     {
-        if (camara != null && TieneFicha(indice))
+        if (camara == null)
         {
-            camara.SeguirJugador(fichas[indice].transform);
+            Debug.LogWarning("[Cámara] GameManager no tiene asignado 'Camara Principal Script'.");
+            return;
         }
+
+        if (!TieneFicha(indice))
+        {
+            Debug.LogWarning($"[Cámara] No hay ficha en el índice {indice} de 'Fichas Visuales 3D'.");
+            return;
+        }
+
+        camara.SeguirJugador(fichas[indice].transform);
+        Debug.Log($"[Cámara] Siguiendo a '{fichas[indice].name}' (índice {indice}).");
     }
 
     public void LanzarDado(int indice, int resultado, Action alTerminar)

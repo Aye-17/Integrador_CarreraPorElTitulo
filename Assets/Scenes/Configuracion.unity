@@ -205,7 +205,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1122297779}
+      - m_Target: {fileID: 301045850}
         m_TargetAssemblyTypeName: MenuBotones, Assembly-CSharp
         m_MethodName: Seleccionar3Jugadores
         m_Mode: 1
@@ -472,7 +472,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1122297779}
+      - m_Target: {fileID: 301045850}
         m_TargetAssemblyTypeName: MenuBotones, Assembly-CSharp
         m_MethodName: IniciarJuego
         m_Mode: 1
@@ -531,7 +531,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 301045849}
-  - component: {fileID: 301045848}
+  - component: {fileID: 301045850}
   m_Layer: 0
   m_Name: ControladorUI
   m_TagString: Untagged
@@ -539,23 +539,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &301045848
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 301045847}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e161ec5fbad2e044b8c8f7622b8958e9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  texto2Jugadores: {fileID: 1065372859}
-  texto3Jugadores: {fileID: 1471272901}
-  texto4Jugadores: {fileID: 1905859728}
-  textoNormal: {fileID: 1411073362}
-  textoRapido: {fileID: 1320375520}
 --- !u!4 &301045849
 Transform:
   m_ObjectHideFlags: 0
@@ -571,6 +554,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &301045850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 301045847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0c15ad8be9aaca4a97ad807a9cb80cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  texto2Jugadores: {fileID: 1065372859}
+  texto3Jugadores: {fileID: 1471272901}
+  texto4Jugadores: {fileID: 1905859728}
+  textoNormal: {fileID: 1411073362}
+  textoRapido: {fileID: 1320375520}
 --- !u!1 &392533566
 GameObject:
   m_ObjectHideFlags: 0
@@ -654,7 +654,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1122297779}
+      - m_Target: {fileID: 301045850}
         m_TargetAssemblyTypeName: MenuBotones, Assembly-CSharp
         m_MethodName: Seleccionar2Jugadores
         m_Mode: 1
@@ -1120,68 +1120,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1065372857}
   m_CullTransparentMesh: 1
---- !u!1 &1122297778
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1122297781}
-  - component: {fileID: 1122297780}
-  - component: {fileID: 1122297779}
-  m_Layer: 0
-  m_Name: GameManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1122297779
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1122297778}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0c15ad8be9aaca4a97ad807a9cb80cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  texto2Jugadores: {fileID: 0}
-  texto3Jugadores: {fileID: 0}
-  texto4Jugadores: {fileID: 0}
-  textoNormal: {fileID: 0}
-  textoRapido: {fileID: 0}
---- !u!114 &1122297780
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1122297778}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e161ec5fbad2e044b8c8f7622b8958e9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!4 &1122297781
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1122297778}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 460.84238, y: 262.3618, z: 328.0043}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1152417133
 GameObject:
   m_ObjectHideFlags: 0
@@ -2196,7 +2134,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1122297779}
+      - m_Target: {fileID: 301045850}
         m_TargetAssemblyTypeName: MenuBotones, Assembly-CSharp
         m_MethodName: Seleccionar4Jugadores
         m_Mode: 1
@@ -2329,7 +2267,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1122297779}
+      - m_Target: {fileID: 301045850}
         m_TargetAssemblyTypeName: MenuBotones, Assembly-CSharp
         m_MethodName: SalirDelJuego
         m_Mode: 1
@@ -2462,7 +2400,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1122297779}
+      - m_Target: {fileID: 301045850}
         m_TargetAssemblyTypeName: MenuBotones, Assembly-CSharp
         m_MethodName: SeleccionarModoRapido
         m_Mode: 1
@@ -2729,7 +2667,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1122297779}
+      - m_Target: {fileID: 301045850}
         m_TargetAssemblyTypeName: MenuBotones, Assembly-CSharp
         m_MethodName: SeleccionarModoNormal
         m_Mode: 1
@@ -2990,4 +2928,3 @@ SceneRoots:
   - {fileID: 559607080}
   - {fileID: 2069160910}
   - {fileID: 301045849}
-  - {fileID: 1122297781}

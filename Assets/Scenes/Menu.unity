@@ -800,7 +800,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1034581669}
-  - component: {fileID: 1034581668}
   - component: {fileID: 1034581670}
   m_Layer: 0
   m_Name: GameManager
@@ -809,18 +808,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1034581668
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1034581667}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e161ec5fbad2e044b8c8f7622b8958e9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &1034581669
 Transform:
   m_ObjectHideFlags: 0
@@ -1170,7 +1157,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1439444063}
-  - component: {fileID: 1439444062}
   m_Layer: 0
   m_Name: MenuManager
   m_TagString: Untagged
@@ -1178,18 +1164,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1439444062
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1439444061}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c99fb5c30a212c4ab865d529d09f4cf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &1439444063
 Transform:
   m_ObjectHideFlags: 0
@@ -1624,7 +1598,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1034581670}
         m_TargetAssemblyTypeName: MenuBotones, Assembly-CSharp
-        m_MethodName: ConectarMultijugador
+        m_MethodName: AbrirConfiguracionMultijugador
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
