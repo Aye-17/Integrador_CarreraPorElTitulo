@@ -91,6 +91,7 @@ public class EscenaPartida
     {
         if (dado == null)
         {
+            Debug.LogWarning("[Dado] GameManager no tiene asignado 'Dado Visual'.");
             alTerminar?.Invoke();
             return;
         }
@@ -102,6 +103,7 @@ public class EscenaPartida
 
         Transform objetivo = TieneFicha(indice) ? fichas[indice].transform : null;
         dado.Lanzar(resultado, objetivo, alTerminar);
+        Debug.Log($"[Dado] Lanzando un {resultado} sobre '{(objetivo != null ? objetivo.name : "ninguna ficha")}'.");
     }
 
     private bool TieneFicha(int indice)

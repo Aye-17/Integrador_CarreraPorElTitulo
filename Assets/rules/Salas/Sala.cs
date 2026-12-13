@@ -69,4 +69,10 @@ public class Sala
         Estado = EstadoSala.EnJuego;
         return true;
     }
+
+    /// <summary>Marca la sala como terminada: ya no acepta jugadores nuevos.</summary>
+    public void Terminar()
+    {
+        Estado = EstadoSala.Terminada;
+    }
 }

@@ -95,6 +95,7 @@ public class UIPreguntas : MonoBehaviour, IPreguntaView
 
             int indiceRespuesta = i;
 
+            boton.gameObject.SetActive(true);
             boton.GetComponentInChildren<TextMeshProUGUI>().text = pregunta.opciones[i];
             boton.onClick.RemoveAllListeners();
             boton.onClick.AddListener(() => SeleccionarOpcion(indiceRespuesta));

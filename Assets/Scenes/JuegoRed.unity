@@ -3696,7 +3696,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   velocidadMovimiento: 5
-  offsetFicha: {x: 0, y: 0, z: 0}
+  offsetFicha: {x: -0.5, y: 0, z: -0.5}
 --- !u!1 &670434738
 GameObject:
   m_ObjectHideFlags: 0
@@ -6535,7 +6535,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   velocidadMovimiento: 5
-  offsetFicha: {x: 0, y: 0, z: 0}
+  offsetFicha: {x: 0, y: 0, z: -0.5}
 --- !u!1 &1301439571
 GameObject:
   m_ObjectHideFlags: 0
@@ -7511,100 +7511,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1442034872}
   m_Mesh: {fileID: -4936142755755012687, guid: 349ae3c61f6875a43a9a62be8158651a, type: 3}
---- !u!1 &1497192842
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1497192844}
-  - component: {fileID: 1497192846}
-  - component: {fileID: 1497192845}
-  m_Layer: 0
-  m_Name: UIJuego
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1497192844
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1497192842}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 351.5373, y: 475.38242, z: 92.89015}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1497192845
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1497192842}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3ff0a8cdf132f1419718f2b77be15e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  textoSesion: {fileID: 1784611157}
-  textoEstadoPartida: {fileID: 866502353}
-  textoResultado: {fileID: 2063978304}
-  botonTirarDado: {fileID: 890271765}
-  slotsJugadores:
-  - nombreJugador: 
-    contenedorJugador: {fileID: 0}
-    textoEstadisticas: {fileID: 0}
-  - nombreJugador: 
-    contenedorJugador: {fileID: 0}
-    textoEstadisticas: {fileID: 0}
-  - nombreJugador: 
-    contenedorJugador: {fileID: 0}
-    textoEstadisticas: {fileID: 0}
-  - nombreJugador: 
-    contenedorJugador: {fileID: 0}
-    textoEstadisticas: {fileID: 0}
-  panelPreguntaNormal:
-    panel: {fileID: 0}
-    textoPregunta: {fileID: 0}
-    textoTemporizador: {fileID: 0}
-    botonesOpciones: []
-  panelPreguntaJuego:
-    panel: {fileID: 0}
-    textoPregunta: {fileID: 0}
-    textoTemporizador: {fileID: 0}
-    botonesOpciones: []
-  segundosEsperaPregunta: 1.5
-  tiempoPorPregunta: 15
---- !u!114 &1497192846
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1497192842}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 387911dd952e06045821b9870119ee74, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  textoTurno: {fileID: 76671985}
-  textoRojo: {fileID: 86202088}
-  textoAzul: {fileID: 469232822}
-  textoVerde: {fileID: 241971112}
-  textoAmarillo: {fileID: 2007644850}
-  cuadroResultado: {fileID: 1375868688}
-  textoResultado: {fileID: 2063978304}
-  cartelIrABiblioteca: {fileID: 2800000, guid: 0a40af7845539084e810c05b1055e339, type: 3}
 --- !u!4 &1502696109 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 32b65fbbfb347454787dc579a580df42, type: 3}
@@ -7784,61 +7690,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -2883422448471267877, guid: 349ae3c61f6875a43a9a62be8158651a, type: 3}
   m_PrefabInstance: {fileID: 211276513}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1575084434
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1575084436}
-  - component: {fileID: 1575084437}
-  m_Layer: 0
-  m_Name: UIPreguntas
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1575084436
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1575084434}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 92.20129, y: 82.96057, z: -147.3764}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1575084437
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1575084434}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b2b8177c4ce4c3f49bd2981f50ee2911, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  panelPregunta: {fileID: 79623013}
-  textoPregunta: {fileID: 1768011704}
-  textoTemporizador: {fileID: 53975346}
-  botonesOpciones:
-  - {fileID: 1301439575}
-  - {fileID: 2104247083}
-  - {fileID: 1377719534}
-  - {fileID: 1393298896}
-  archivoJson: {fileID: 4900000, guid: 22085007bc90a1942a2272cdf6089f16, type: 3}
-  archivoJsonJuegos: {fileID: 4900000, guid: 23242749482382441b42d3470d7b2380, type: 3}
-  tiempoPorPregunta: 15
 --- !u!1 &1584222815 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1c27b665b66a19a4292bb5806c8f5bb4, type: 3}
@@ -9097,7 +8948,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   velocidadMovimiento: 5
-  offsetFicha: {x: 0, y: 0, z: 0}
+  offsetFicha: {x: -0.5, y: 0, z: 0}
 --- !u!1 &1767954105
 GameObject:
   m_ObjectHideFlags: 0
@@ -11198,9 +11049,7 @@ SceneRoots:
   - {fileID: 1293949585}
   - {fileID: 208441890}
   - {fileID: 211276513}
-  - {fileID: 1575084436}
   - {fileID: 1027830374}
-  - {fileID: 1497192844}
   - {fileID: 606926792}
   - {fileID: 1350999206}
   - {fileID: 690488965}

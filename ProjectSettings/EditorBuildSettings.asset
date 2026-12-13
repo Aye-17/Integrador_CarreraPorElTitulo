@@ -32,4 +32,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/LobbyMultijugador.unity
     guid: 2d2370cc1821afe4b861264b7f8d8f0a
+  - enabled: 1
+    path: Assets/Scenes/VictoriaRed.unity
+    guid: 4d319dc78fa50e648bda670b488a798e
   m_configObjects: {}

@@ -131,7 +131,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 348701093}
-  - component: {fileID: 348701092}
+  - component: {fileID: 348701094}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -139,18 +139,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &348701092
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 348701091}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e161ec5fbad2e044b8c8f7622b8958e9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &348701093
 Transform:
   m_ObjectHideFlags: 0
@@ -166,6 +154,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &348701094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 348701091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0c15ad8be9aaca4a97ad807a9cb80cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  texto2Jugadores: {fileID: 0}
+  texto3Jugadores: {fileID: 0}
+  texto4Jugadores: {fileID: 0}
+  textoNormal: {fileID: 0}
+  textoRapido: {fileID: 0}
 --- !u!1 &491008793
 GameObject:
   m_ObjectHideFlags: 0
@@ -343,8 +348,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 348701092}
-        m_TargetAssemblyTypeName: MenuPrincipal, Assembly-CSharp
+      - m_Target: {fileID: 348701094}
+        m_TargetAssemblyTypeName: MenuBotones, Assembly-CSharp
         m_MethodName: SalirDelJuego
         m_Mode: 1
         m_Arguments:
@@ -753,8 +758,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 348701092}
-        m_TargetAssemblyTypeName: MenuPrincipal, Assembly-CSharp
+      - m_Target: {fileID: 348701094}
+        m_TargetAssemblyTypeName: MenuBotones, Assembly-CSharp
         m_MethodName: SalirDeLaAplicacion
         m_Mode: 1
         m_Arguments:
@@ -812,7 +817,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1189373318}
-  - component: {fileID: 1189373317}
   m_Layer: 0
   m_Name: VictoriaManager
   m_TagString: Untagged
@@ -820,19 +824,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1189373317
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1189373316}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d5637a5c1741d64ca6a8df1392bdcdd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  textoGanador: {fileID: 1291752207}
 --- !u!4 &1189373318
 Transform:
   m_ObjectHideFlags: 0

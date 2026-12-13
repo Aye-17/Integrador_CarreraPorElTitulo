@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -409,8 +410,10 @@ public class NetworkLobbyServer : NetworkBehaviour
         ClientRpcParams parametrosCliente = CrearParametrosCliente(ObtenerDestinatariosSala(sala));
 
         string estado = ConstruirEstadoPartida(partida, evento);
+        // Durante el minijuego o con la partida terminada, nadie puede tirar el dado.
         ulong clientIdTurnoVisible =
-            partida.Fase == FasePartidaServidor.EsperandoMinijuego
+            partida.Fase == FasePartidaServidor.EsperandoMinijuego ||
+            partida.Fase == FasePartidaServidor.Terminada
                 ? ulong.MaxValue
                 : partida.ClientIdDelTurno;
 
@@ -458,6 +461,63 @@ public class NetworkLobbyServer : NetworkBehaviour
         {
             IniciarSeleccionPong(sala, partida);
         }
+
+        if (evento.Tipo == TipoEventoPartida.Victoria)
+        {
+            FinalizarPartidaEnRed(sala, partida);
+        }
+    }
+
+    // ===================================================================
+    // VICTORIA
+    // ===================================================================
+
+    /// <summary>Segundos que se ve el ultimo movimiento antes de pasar a la pantalla de victoria.</summary>
+    private const float EsperaAntesDeVictoria = 3f;
+
+    private void FinalizarPartidaEnRed(Sala sala, PartidaServidor partida)
+    {
+        // Solo la primera vez: ObtenerEstadoActual tambien devuelve "Victoria".
+        if (!IsServer || sala.Estado != EstadoSala.EnJuego) return;
+
+        string nombreGanador = "Jugador";
+
+        for (int i = 0; i < partida.Jugadores.Count; i++)
+        {
+            if (partida.Jugadores[i].Gano)
+            {
+                nombreGanador = partida.Jugadores[i].Nombre;
+            }
+        }
+
+        sala.Terminar();
+        ActualizarResumenEnServidor();
+
+        MostrarVictoriaClientRpc(
+            new FixedString64Bytes(nombreGanador),
+            CrearParametrosCliente(ObtenerDestinatariosSala(sala))
+        );
+
+        StartCoroutine(CargarVictoriaTrasEspera());
+    }
+
+    private IEnumerator CargarVictoriaTrasEspera()
+    {
+        yield return new WaitForSeconds(EsperaAntesDeVictoria);
+
+        if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsServer)
+        {
+            NetworkManager.Singleton.SceneManager.LoadScene(NombresEscenas.VictoriaRed, LoadSceneMode.Single);
+        }
+    }
+
+    [ClientRpc]
+    private void MostrarVictoriaClientRpc(
+        FixedString64Bytes nombreGanador,
+        ClientRpcParams parametrosRpc = default)
+    {
+        // VictoriaManager lee este nombre al cargarse la escena.
+        VictoriaManager.NombreGanador = nombreGanador.ToString();
     }
 
     private static string ConstruirEstadoPartida(PartidaServidor partida, EventoPartidaServidor evento)
