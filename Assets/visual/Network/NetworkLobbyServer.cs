@@ -7,16 +7,22 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// Punto de contacto con la red (Netcode). Recibe los RPC, se los pasa a las
+/// reglas (GestorSalas, PartidaServidor, PartidaPong) y reenvia el resultado
+/// a los clientes. Las decisiones del juego viven en Rules.
+/// </summary>
 public class NetworkLobbyServer : NetworkBehaviour
 {
     public static NetworkLobbyServer Instance { get; private set; }
+
+    // ------------------------------------------------------------- Eventos
 
     // (textoPregunta, opciones, esPreguntaJuego)
     public event Action<string, string[], bool> PreguntaRecibida;
     public event Action<string, ulong> EstadoPartidaRecibido;
     public event Action<string> ResumenActualizado;
     public event Action<string> ResultadoRecibido;
-    public event Action CartelBibliotecaRecibido;
     public event Action<int, int[], int> EstadoVisualActualizado;
     public event Action<int[], int[]> EstadisticasJugadoresActualizadas;
     public event Action<ulong, ulong[]> SeleccionPongRecibida;
@@ -24,14 +30,14 @@ public class NetworkLobbyServer : NetworkBehaviour
     public event Action<float, float, float, float, int, int> PongEstadoRecibido;
     public event Action<ulong, int, int> PongFinalizadoRecibido;
 
+    // -------------------------------------------------------------- Estado
+
     private readonly NetworkVariable<FixedString512Bytes> resumenSalas =
         new NetworkVariable<FixedString512Bytes>(
-            new FixedString512Bytes("No hay salas creadas."),
+            new FixedString512Bytes(ResumenSalas.SinSalas),
             NetworkVariableReadPermission.Everyone,
             NetworkVariableWritePermission.Server
         );
-
-    private GestorSalas gestorSalas;
 
     [Header("Configuración de Gameplay")]
     [SerializeField] private TextAsset archivoPreguntas;
@@ -41,6 +47,11 @@ public class NetworkLobbyServer : NetworkBehaviour
     [SerializeField] private float velocidadPelotaPong = 550f;
     [SerializeField] private float velocidadPaletaPong = 650f;
 
+    private const float IntervaloActualizacionPong = 0.05f;
+
+    private readonly IRegistro registro = new RegistroUnity();
+
+    private GestorSalas gestorSalas;
     private BancoPreguntas bancoPreguntas;
     private BancoPreguntasJuegos bancoPreguntasJuegos;
 
@@ -50,34 +61,12 @@ public class NetworkLobbyServer : NetworkBehaviour
     private readonly Dictionary<ulong, string> salaPorCliente =
         new Dictionary<ulong, string>();
 
-    private readonly Dictionary<string, EstadoPongServidor> pongPorSala =
-        new Dictionary<string, EstadoPongServidor>();
-
-    private const float IntervaloActualizacionPong = 0.05f;
-
-    private sealed class EstadoPongServidor
-    {
-        public ulong ClientIdRetador;
-        public ulong ClientIdRival;
-        public ulong ClientIdGanador;
-        public ulong[] Participantes;
-        public bool RivalSeleccionado;
-        public bool EnCurso;
-        public bool Terminado;
-        public float MovimientoIzquierda;
-        public float MovimientoDerecha;
-        public float PosicionIzquierda;
-        public float PosicionDerecha;
-        public float PelotaX;
-        public float PelotaY;
-        public float DireccionX;
-        public float DireccionY;
-        public float TiempoDesdeEnvio;
-        public int PuntosIzquierda;
-        public int PuntosDerecha;
-    }
+    private readonly Dictionary<string, PartidaPong> pongPorSala =
+        new Dictionary<string, PartidaPong>();
 
     public string ResumenActual => resumenSalas.Value.ToString();
+
+    // ------------------------------------------------------------ Ciclo de vida
 
     private void Awake()
     {
@@ -113,20 +102,18 @@ public class NetworkLobbyServer : NetworkBehaviour
 
     private void Update()
     {
-        if (!IsServer || pongPorSala.Count == 0)
-            return;
+        if (!IsServer || pongPorSala.Count == 0) return;
 
         float deltaTiempo = Mathf.Clamp(Time.unscaledDeltaTime, 0f, 0.05f);
         float deltaEnvio = Time.unscaledDeltaTime;
         List<string> partidasFinalizadas = new List<string>();
 
-        foreach (KeyValuePair<string, EstadoPongServidor> entrada in pongPorSala)
+        foreach (KeyValuePair<string, PartidaPong> entrada in pongPorSala)
         {
-            EstadoPongServidor pong = entrada.Value;
-            if (!pong.EnCurso)
-                continue;
+            PartidaPong pong = entrada.Value;
+            if (!pong.EnCurso) continue;
 
-            SimularPong(pong, deltaTiempo);
+            pong.Simular(deltaTiempo);
 
             pong.TiempoDesdeEnvio += deltaEnvio;
             if (pong.TiempoDesdeEnvio >= IntervaloActualizacionPong)
@@ -142,38 +129,26 @@ public class NetworkLobbyServer : NetworkBehaviour
         }
 
         for (int i = 0; i < partidasFinalizadas.Count; i++)
+        {
             FinalizarPongEnServidor(partidasFinalizadas[i]);
+        }
     }
 
     private void CargarPreguntasDelServidor()
     {
-        if (archivoPreguntas == null)
-        {
-            Debug.LogError("[NetworkLobbyServer] Falta Preguntas.json.");
-            return;
-        }
-
-        bancoPreguntas = JsonUtility.FromJson<BancoPreguntas>(archivoPreguntas.text);
-
-        if (bancoPreguntas == null ||
-            bancoPreguntas.preguntas == null ||
-            bancoPreguntas.preguntas.Length == 0)
-        {
-            Debug.LogError("[NetworkLobbyServer] El banco de preguntas es inválido.");
-        }
-
-        if (archivoPreguntasJuegos != null)
-        {
-            bancoPreguntasJuegos = JsonUtility.FromJson<BancoPreguntasJuegos>(archivoPreguntasJuegos.text);
-        }
+        bancoPreguntas = CargadorPreguntas.CargarNormales(archivoPreguntas, nameof(NetworkLobbyServer));
+        bancoPreguntasJuegos = CargadorPreguntas.CargarJuegos(archivoPreguntasJuegos, nameof(NetworkLobbyServer));
     }
+
+    // ===================================================================
+    // SALAS
+    // ===================================================================
 
     [ServerRpc(RequireOwnership = false)]
     public void SolicitarCrearSalaServerRpc(
         FixedString32Bytes nombreSala,
         int maxJugadores,
-        ServerRpcParams parametrosRpc = default
-    )
+        ServerRpcParams parametrosRpc = default)
     {
         ulong clientId = parametrosRpc.Receive.SenderClientId;
 
@@ -183,11 +158,7 @@ public class NetworkLobbyServer : NetworkBehaviour
             return;
         }
 
-        Sala nuevaSala = gestorSalas.CrearSala(
-            clientId,
-            nombreSala.ToString(),
-            maxJugadores
-        );
+        Sala nuevaSala = gestorSalas.CrearSala(clientId, nombreSala.ToString(), maxJugadores);
 
         if (nuevaSala == null)
         {
@@ -203,8 +174,7 @@ public class NetworkLobbyServer : NetworkBehaviour
     [ServerRpc(RequireOwnership = false)]
     public void SolicitarUnirseSalaServerRpc(
         FixedString32Bytes idSala,
-        ServerRpcParams parametrosRpc = default
-    )
+        ServerRpcParams parametrosRpc = default)
     {
         ulong clientId = parametrosRpc.Receive.SenderClientId;
 
@@ -284,11 +254,19 @@ public class NetworkLobbyServer : NetworkBehaviour
 
         try
         {
+            // Si no hay preguntas de juegos cargadas, se usan las normales.
+            bool hayPreguntasDeJuegos =
+                bancoPreguntasJuegos != null &&
+                bancoPreguntasJuegos.preguntasjuegos != null &&
+                bancoPreguntasJuegos.preguntasjuegos.Length > 0;
+
             partida = new PartidaServidor(
-                ConfiguracionPartida.Crear(ModoPartida.Normal),
+                ConfiguracionPartida.Crear(ModoPartida.Rapido),
                 sala.Jugadores,
                 bancoPreguntas.preguntas,
-                cantidadCasilleros
+                hayPreguntasDeJuegos ? bancoPreguntasJuegos.preguntasjuegos : bancoPreguntas.preguntas,
+                cantidadCasilleros,
+                registro
             );
         }
         catch (Exception excepcion)
@@ -297,9 +275,7 @@ public class NetworkLobbyServer : NetworkBehaviour
             return;
         }
 
-        bool inicioCorrecto = sala.IntentarIniciar(clientId);
-
-        if (!inicioCorrecto)
+        if (!sala.IntentarIniciar(clientId))
         {
             EnviarResultadoACliente(clientId, "Solo el creador puede iniciar una sala con al menos dos jugadores.");
             return;
@@ -327,40 +303,20 @@ public class NetworkLobbyServer : NetworkBehaviour
 
     private void CargarJuegoParaSala(Sala sala)
     {
-        List<ulong> destinatarios = new List<ulong>();
-        destinatarios.AddRange(sala.Jugadores);
-        destinatarios.AddRange(sala.Espectadores);
-
-        ClientRpcParams parametrosCliente = new ClientRpcParams
-        {
-            Send = new ClientRpcSendParams
-            {
-                TargetClientIds = destinatarios.ToArray()
-            }
-        };
-
         PrepararJuegoClientRpc(
             new FixedString32Bytes(sala.Id),
-            parametrosCliente
+            CrearParametrosCliente(ObtenerDestinatariosSala(sala))
         );
 
         if (IsServer)
         {
-            NetworkManager.Singleton.SceneManager.LoadScene(
-                "JuegoRed",
-                LoadSceneMode.Single
-            );
+            NetworkManager.Singleton.SceneManager.LoadScene(NombresEscenas.JuegoRed, LoadSceneMode.Single);
         }
     }
 
-    [ClientRpc]
-    private void PrepararJuegoClientRpc(
-        FixedString32Bytes idSala,
-        ClientRpcParams parametrosRpc = default
-    )
-    {
-        SesionRedCliente.EstablecerSala(idSala.ToString());
-    }
+    // ===================================================================
+    // PARTIDA
+    // ===================================================================
 
     [ServerRpc(RequireOwnership = false)]
     public void SolicitarEstadoActualServerRpc(ServerRpcParams parametrosRpc = default)
@@ -414,100 +370,9 @@ public class NetworkLobbyServer : NetworkBehaviour
     }
 
     [ServerRpc(RequireOwnership = false)]
-    public void SolicitarSeleccionarRivalPongServerRpc(
-        ulong clientIdRival,
-        ServerRpcParams parametrosRpc = default)
-    {
-        ulong clientIdRetador = parametrosRpc.Receive.SenderClientId;
-
-        if (!salaPorCliente.TryGetValue(clientIdRetador, out string idSala) ||
-            !pongPorSala.TryGetValue(idSala, out EstadoPongServidor pong))
-        {
-            EnviarResultadoACliente(clientIdRetador, "No hay una selección de Pong pendiente.");
-            return;
-        }
-
-        Sala sala = gestorSalas.ObtenerSala(idSala);
-        if (sala == null ||
-            pong.RivalSeleccionado ||
-            clientIdRetador != pong.ClientIdRetador ||
-            clientIdRival == clientIdRetador ||
-            !sala.Jugadores.Contains(clientIdRival) ||
-            NetworkManager.Singleton == null ||
-            !NetworkManager.Singleton.ConnectedClients.ContainsKey(clientIdRival))
-        {
-            EnviarResultadoACliente(clientIdRetador, "No se puede elegir ese rival para el Pong.");
-            return;
-        }
-
-        if (!partidasPorSala.TryGetValue(idSala, out PartidaServidor partida))
-        {
-            EnviarResultadoACliente(clientIdRetador, "No se encontró la partida de la sala.");
-            return;
-        }
-
-        pong.ClientIdRival = clientIdRival;
-        pong.RivalSeleccionado = true;
-        pong.EnCurso = true;
-        pong.PosicionIzquierda = 0f;
-        pong.PosicionDerecha = 0f;
-        pong.PelotaX = 0f;
-        pong.PelotaY = 0f;
-        pong.DireccionX = UnityEngine.Random.value > 0.5f ? 1f : -1f;
-        pong.DireccionY = UnityEngine.Random.Range(-0.6f, 0.6f);
-        Vector2 direccionInicial = new Vector2(pong.DireccionX, pong.DireccionY).normalized;
-        pong.DireccionX = direccionInicial.x;
-        pong.DireccionY = direccionInicial.y;
-
-        ulong[] destinatarios = ObtenerDestinatariosSala(sala);
-        ClientRpcParams parametrosCliente = CrearParametrosCliente(destinatarios);
-
-        RecibirPongPartidaIniciadaClientRpc(
-            pong.ClientIdRetador,
-            pong.ClientIdRival,
-            pong.Participantes,
-            parametrosCliente
-        );
-
-        EnviarEstadoPong(idSala, pong);
-    }
-
-    [ServerRpc(RequireOwnership = false)]
-    public void SolicitarControlPongServerRpc(
-        float movimiento,
-        ServerRpcParams parametrosRpc = default)
-    {
-        ulong clientId = parametrosRpc.Receive.SenderClientId;
-
-        if (!salaPorCliente.TryGetValue(clientId, out string idSala) ||
-            !pongPorSala.TryGetValue(idSala, out EstadoPongServidor pong) ||
-            !pong.EnCurso)
-        {
-            Debug.LogWarning($"[PONG RED] Se rechazó el control del cliente {clientId}: no hay una partida activa.");
-            return;
-        }
-
-        if (float.IsNaN(movimiento) || float.IsInfinity(movimiento))
-        {
-            Debug.LogWarning($"[PONG RED] Se rechazó un movimiento inválido del cliente {clientId}.");
-            return;
-        }
-
-        movimiento = Mathf.Clamp(movimiento, -1f, 1f);
-
-        if (clientId == pong.ClientIdRetador)
-            pong.MovimientoIzquierda = movimiento;
-        else if (clientId == pong.ClientIdRival)
-            pong.MovimientoDerecha = movimiento;
-        else
-            Debug.LogWarning($"[PONG RED] El cliente {clientId} no participa en esta partida.");
-    }
-
-    [ServerRpc(RequireOwnership = false)]
     public void SolicitarResponderPreguntaServerRpc(
         int opcionSeleccionada,
-        ServerRpcParams parametrosRpc = default
-    )
+        ServerRpcParams parametrosRpc = default)
     {
         ulong clientId = parametrosRpc.Receive.SenderClientId;
 
@@ -535,65 +400,13 @@ public class NetworkLobbyServer : NetworkBehaviour
         EnviarEstadoPartidaASala(sala, partida, evento, clientId);
     }
 
-    private void ActualizarResumenEnServidor()
-    {
-        if (!IsServer) return;
-        resumenSalas.Value = new FixedString512Bytes(ConstruirResumenSalas());
-    }
-
-    private string ConstruirResumenSalas()
-    {
-        if (gestorSalas == null || gestorSalas.Salas.Count == 0)
-        {
-            return "No hay salas creadas.";
-        }
-
-        StringBuilder resumen = new StringBuilder();
-
-        foreach (Sala sala in gestorSalas.Salas)
-        {
-            resumen.AppendLine(
-                $"{sala.Id} | {sala.Nombre} | " +
-                $"{sala.Jugadores.Count}/{sala.MaxJugadores} jugadores | " +
-                $"{sala.Estado} | " +
-                $"{sala.Espectadores.Count} espectadores"
-            );
-        }
-
-        return resumen.ToString();
-    }
-
-    private void EnviarResultadoACliente(ulong clientId, string mensaje)
-    {
-        ClientRpcParams parametrosCliente = new ClientRpcParams
-        {
-            Send = new ClientRpcSendParams
-            {
-                TargetClientIds = new ulong[] { clientId }
-            }
-        };
-
-        RecibirResultadoClientRpc(new FixedString128Bytes(mensaje ?? ""), parametrosCliente);
-    }
-
     private void EnviarEstadoPartidaASala(
         Sala sala,
         PartidaServidor partida,
         EventoPartidaServidor evento,
-        ulong clientIdEjecutor
-    )
+        ulong clientIdEjecutor)
     {
-        List<ulong> destinatarios = new List<ulong>();
-        destinatarios.AddRange(sala.Jugadores);
-        destinatarios.AddRange(sala.Espectadores);
-
-        ClientRpcParams parametrosCliente = new ClientRpcParams
-        {
-            Send = new ClientRpcSendParams
-            {
-                TargetClientIds = destinatarios.ToArray()
-            }
-        };
+        ClientRpcParams parametrosCliente = CrearParametrosCliente(ObtenerDestinatariosSala(sala));
 
         string estado = ConstruirEstadoPartida(partida, evento);
         ulong clientIdTurnoVisible =
@@ -638,28 +451,58 @@ public class NetworkLobbyServer : NetworkBehaviour
 
         if (evento.Tipo == TipoEventoPartida.PreguntaPendiente && evento.Pregunta != null)
         {
-            int posActual = (indiceEjecutor >= 0 && indiceEjecutor < posiciones.Length)
-                ? posiciones[indiceEjecutor]
-                : -1;
-
-            bool esPreguntaJuego = EsCasilleroPreguntaJuego(posActual);
-            EnviarPreguntaACliente(partida.ClientIdDelTurno, evento.Pregunta, esPreguntaJuego);
+            EnviarPreguntaACliente(partida.ClientIdDelTurno, evento.Pregunta, evento.EsPreguntaJuego);
         }
 
         if (evento.Tipo == TipoEventoPartida.MinijuegoPendiente)
+        {
             IniciarSeleccionPong(sala, partida);
+        }
     }
+
+    private static string ConstruirEstadoPartida(PartidaServidor partida, EventoPartidaServidor evento)
+    {
+        StringBuilder estado = new StringBuilder();
+        estado.AppendLine(evento.Mensaje);
+        estado.AppendLine($"Turno: Cliente {partida.ClientIdDelTurno}");
+        return estado.ToString();
+    }
+
+    private void EnviarPreguntaACliente(ulong clientId, PreguntaVisible pregunta, bool esPreguntaJuego)
+    {
+        if (pregunta == null) return;
+
+        RecibirPreguntaClientRpc(
+            new FixedString128Bytes(pregunta.Texto ?? "¿Pregunta?"),
+            new FixedString128Bytes(ObtenerOpcion(pregunta, 0, "Opción A")),
+            new FixedString128Bytes(ObtenerOpcion(pregunta, 1, "Opción B")),
+            new FixedString128Bytes(ObtenerOpcion(pregunta, 2, "Opción C")),
+            new FixedString128Bytes(ObtenerOpcion(pregunta, 3, "Opción D")),
+            esPreguntaJuego,
+            CrearParametrosCliente(new ulong[] { clientId })
+        );
+    }
+
+    private static string ObtenerOpcion(PreguntaVisible pregunta, int indice, string porDefecto)
+    {
+        return pregunta.Opciones != null && pregunta.Opciones.Length > indice
+            ? pregunta.Opciones[indice]
+            : porDefecto;
+    }
+
+    // ===================================================================
+    // PONG
+    // ===================================================================
 
     private void IniciarSeleccionPong(Sala sala, PartidaServidor partida)
     {
-        if (!IsServer || pongPorSala.ContainsKey(sala.Id))
-            return;
+        if (!IsServer || pongPorSala.ContainsKey(sala.Id)) return;
 
-        EstadoPongServidor pong = new EstadoPongServidor
-        {
-            ClientIdRetador = partida.ClientIdDelTurno,
-            Participantes = sala.Jugadores.ToArray()
-        };
+        PartidaPong pong = new PartidaPong(
+            partida.ClientIdDelTurno,
+            sala.Jugadores.ToArray(),
+            new ConfiguracionPong(puntosParaGanarPong, velocidadPelotaPong, velocidadPaletaPong)
+        );
 
         if (!pong.Participantes.Contains(pong.ClientIdRetador))
         {
@@ -676,104 +519,79 @@ public class NetworkLobbyServer : NetworkBehaviour
         );
     }
 
-    private void SimularPong(EstadoPongServidor pong, float deltaTiempo)
+    [ServerRpc(RequireOwnership = false)]
+    public void SolicitarSeleccionarRivalPongServerRpc(
+        ulong clientIdRival,
+        ServerRpcParams parametrosRpc = default)
     {
-        pong.PosicionIzquierda = Mathf.Clamp(
-            pong.PosicionIzquierda +
-            pong.MovimientoIzquierda * velocidadPaletaPong * deltaTiempo,
-            -200f,
-            200f
+        ulong clientIdRetador = parametrosRpc.Receive.SenderClientId;
+
+        if (!salaPorCliente.TryGetValue(clientIdRetador, out string idSala) ||
+            !pongPorSala.TryGetValue(idSala, out PartidaPong pong))
+        {
+            EnviarResultadoACliente(clientIdRetador, "No hay una selección de Pong pendiente.");
+            return;
+        }
+
+        Sala sala = gestorSalas.ObtenerSala(idSala);
+        if (sala == null ||
+            !pong.PuedeElegirRival(clientIdRetador, clientIdRival) ||
+            NetworkManager.Singleton == null ||
+            !NetworkManager.Singleton.ConnectedClients.ContainsKey(clientIdRival))
+        {
+            EnviarResultadoACliente(clientIdRetador, "No se puede elegir ese rival para el Pong.");
+            return;
+        }
+
+        if (!partidasPorSala.ContainsKey(idSala))
+        {
+            EnviarResultadoACliente(clientIdRetador, "No se encontró la partida de la sala.");
+            return;
+        }
+
+        pong.IniciarConRival(clientIdRival);
+
+        RecibirPongPartidaIniciadaClientRpc(
+            pong.ClientIdRetador,
+            pong.ClientIdRival,
+            pong.Participantes,
+            CrearParametrosCliente(ObtenerDestinatariosSala(sala))
         );
 
-        pong.PosicionDerecha = Mathf.Clamp(
-            pong.PosicionDerecha +
-            pong.MovimientoDerecha * velocidadPaletaPong * deltaTiempo,
-            -200f,
-            200f
-        );
+        EnviarEstadoPong(idSala, pong);
+    }
 
-        pong.PelotaX += pong.DireccionX * velocidadPelotaPong * deltaTiempo;
-        pong.PelotaY += pong.DireccionY * velocidadPelotaPong * deltaTiempo;
+    [ServerRpc(RequireOwnership = false)]
+    public void SolicitarControlPongServerRpc(
+        float movimiento,
+        ServerRpcParams parametrosRpc = default)
+    {
+        ulong clientId = parametrosRpc.Receive.SenderClientId;
 
-        if (pong.PelotaY >= 245f)
+        if (!salaPorCliente.TryGetValue(clientId, out string idSala) ||
+            !pongPorSala.TryGetValue(idSala, out PartidaPong pong) ||
+            !pong.EnCurso)
         {
-            pong.PelotaY = 245f;
-            pong.DireccionY = -Mathf.Abs(pong.DireccionY);
-        }
-        else if (pong.PelotaY <= -245f)
-        {
-            pong.PelotaY = -245f;
-            pong.DireccionY = Mathf.Abs(pong.DireccionY);
+            Debug.LogWarning($"[PONG RED] Se rechazó el control del cliente {clientId}: no hay una partida activa.");
+            return;
         }
 
-        if (pong.DireccionX < 0f &&
-            Mathf.Abs(pong.PelotaX + 430f) < 30f &&
-            Mathf.Abs(pong.PelotaY - pong.PosicionIzquierda) < 70f)
+        switch (pong.AplicarControl(clientId, movimiento))
         {
-            pong.PelotaX = -400f;
-            Vector2 direccion = new Vector2(
-                Mathf.Abs(pong.DireccionX),
-                pong.DireccionY + UnityEngine.Random.Range(-0.25f, 0.25f)
-            ).normalized;
-            pong.DireccionX = direccion.x;
-            pong.DireccionY = direccion.y;
-        }
-        else if (pong.DireccionX > 0f &&
-                 Mathf.Abs(pong.PelotaX - 430f) < 30f &&
-                 Mathf.Abs(pong.PelotaY - pong.PosicionDerecha) < 70f)
-        {
-            pong.PelotaX = 400f;
-            Vector2 direccion = new Vector2(
-                -Mathf.Abs(pong.DireccionX),
-                pong.DireccionY + UnityEngine.Random.Range(-0.25f, 0.25f)
-            ).normalized;
-            pong.DireccionX = direccion.x;
-            pong.DireccionY = direccion.y;
-        }
+            case ResultadoControlPong.MovimientoInvalido:
+                Debug.LogWarning($"[PONG RED] Se rechazó un movimiento inválido del cliente {clientId}.");
+                break;
 
-        if (pong.PelotaX < -520f)
-        {
-            pong.PuntosDerecha++;
-            if (pong.PuntosDerecha >= puntosParaGanarPong)
-            {
-                pong.ClientIdGanador = pong.ClientIdRival;
-                pong.Terminado = true;
-                return;
-            }
-
-            ReiniciarPelotaPong(pong, -1f);
-        }
-        else if (pong.PelotaX > 520f)
-        {
-            pong.PuntosIzquierda++;
-            if (pong.PuntosIzquierda >= puntosParaGanarPong)
-            {
-                pong.ClientIdGanador = pong.ClientIdRetador;
-                pong.Terminado = true;
-                return;
-            }
-
-            ReiniciarPelotaPong(pong, 1f);
+            case ResultadoControlPong.NoParticipa:
+                Debug.LogWarning($"[PONG RED] El cliente {clientId} no participa en esta partida.");
+                break;
         }
     }
 
-    private void ReiniciarPelotaPong(EstadoPongServidor pong, float direccionX)
-    {
-        pong.PelotaX = 0f;
-        pong.PelotaY = 0f;
-        Vector2 direccion = new Vector2(
-            direccionX,
-            UnityEngine.Random.Range(-0.6f, 0.6f)
-        ).normalized;
-        pong.DireccionX = direccion.x;
-        pong.DireccionY = direccion.y;
-    }
-
-    private void EnviarEstadoPong(string idSala, EstadoPongServidor pong)
+    private void EnviarEstadoPong(string idSala, PartidaPong pong)
     {
         Sala sala = gestorSalas.ObtenerSala(idSala);
-        if (sala == null)
-            return;
+        if (sala == null) return;
 
         RecibirEstadoPongClientRpc(
             pong.PosicionIzquierda,
@@ -788,8 +606,7 @@ public class NetworkLobbyServer : NetworkBehaviour
 
     private void FinalizarPongEnServidor(string idSala)
     {
-        if (!pongPorSala.TryGetValue(idSala, out EstadoPongServidor pong))
-            return;
+        if (!pongPorSala.TryGetValue(idSala, out PartidaPong pong)) return;
 
         if (!partidasPorSala.TryGetValue(idSala, out PartidaServidor partida))
         {
@@ -814,19 +631,37 @@ public class NetworkLobbyServer : NetworkBehaviour
             return;
         }
 
-        ulong[] destinatarios = ObtenerDestinatariosSala(sala);
         RecibirPongFinalizadoClientRpc(
             pong.ClientIdGanador,
             pong.PuntosIzquierda,
             pong.PuntosDerecha,
-            CrearParametrosCliente(destinatarios)
+            CrearParametrosCliente(ObtenerDestinatariosSala(sala))
         );
 
         pongPorSala.Remove(idSala);
         EnviarEstadoPartidaASala(sala, partida, evento, pong.ClientIdGanador);
     }
 
-    private ulong[] ObtenerDestinatariosSala(Sala sala)
+    // ===================================================================
+    // ENVIO A CLIENTES
+    // ===================================================================
+
+    private void ActualizarResumenEnServidor()
+    {
+        if (!IsServer) return;
+
+        resumenSalas.Value = new FixedString512Bytes(ResumenSalas.Construir(gestorSalas));
+    }
+
+    private void EnviarResultadoACliente(ulong clientId, string mensaje)
+    {
+        RecibirResultadoClientRpc(
+            new FixedString128Bytes(mensaje ?? ""),
+            CrearParametrosCliente(new ulong[] { clientId })
+        );
+    }
+
+    private static ulong[] ObtenerDestinatariosSala(Sala sala)
     {
         List<ulong> destinatarios = new List<ulong>();
         destinatarios.AddRange(sala.Jugadores);
@@ -834,7 +669,7 @@ public class NetworkLobbyServer : NetworkBehaviour
         return destinatarios.ToArray();
     }
 
-    private ClientRpcParams CrearParametrosCliente(ulong[] destinatarios)
+    private static ClientRpcParams CrearParametrosCliente(ulong[] destinatarios)
     {
         return new ClientRpcParams
         {
@@ -845,60 +680,16 @@ public class NetworkLobbyServer : NetworkBehaviour
         };
     }
 
-    private bool EsCasilleroPreguntaJuego(int indiceCasillero)
+    // ===================================================================
+    // CLIENT RPC (llegan a los clientes y se reenvian como eventos)
+    // ===================================================================
+
+    [ClientRpc]
+    private void PrepararJuegoClientRpc(
+        FixedString32Bytes idSala,
+        ClientRpcParams parametrosRpc = default)
     {
-        if (indiceCasillero < 0 || GameManager.Instancia == null || GameManager.Instancia.tableroManager == null)
-            return false;
-
-        var lista = GameManager.Instancia.tableroManager.ListaCasilleros;
-        if (lista == null) return false;
-
-        for (int i = 0; i < lista.Count; i++)
-        {
-            if (lista[i] != null && lista[i].Id == indiceCasillero)
-            {
-                return lista[i].Tipo == TipoCasillero.PreguntaJuego;
-            }
-        }
-
-        return false;
-    }
-
-    private string ConstruirEstadoPartida(PartidaServidor partida, EventoPartidaServidor evento)
-    {
-        StringBuilder estado = new StringBuilder();
-        estado.AppendLine(evento.Mensaje);
-        estado.AppendLine($"Turno: Cliente {partida.ClientIdDelTurno}");
-        return estado.ToString();
-    }
-
-    private void EnviarPreguntaACliente(ulong clientId, PreguntaVisible pregunta, bool esPreguntaJuego)
-    {
-        if (pregunta == null) return;
-
-        string texto = pregunta.Texto ?? "¿Pregunta?";
-        string op0 = (pregunta.Opciones != null && pregunta.Opciones.Length > 0) ? pregunta.Opciones[0] : "Opción A";
-        string op1 = (pregunta.Opciones != null && pregunta.Opciones.Length > 1) ? pregunta.Opciones[1] : "Opción B";
-        string op2 = (pregunta.Opciones != null && pregunta.Opciones.Length > 2) ? pregunta.Opciones[2] : "Opción C";
-        string op3 = (pregunta.Opciones != null && pregunta.Opciones.Length > 3) ? pregunta.Opciones[3] : "Opción D";
-
-        ClientRpcParams parametrosCliente = new ClientRpcParams
-        {
-            Send = new ClientRpcSendParams
-            {
-                TargetClientIds = new ulong[] { clientId }
-            }
-        };
-
-        RecibirPreguntaClientRpc(
-            new FixedString128Bytes(texto),
-            new FixedString128Bytes(op0),
-            new FixedString128Bytes(op1),
-            new FixedString128Bytes(op2),
-            new FixedString128Bytes(op3),
-            esPreguntaJuego,
-            parametrosCliente
-        );
+        SesionRedCliente.EstablecerSala(idSala.ToString());
     }
 
     [ClientRpc]
@@ -917,11 +708,7 @@ public class NetworkLobbyServer : NetworkBehaviour
         ulong[] participantes,
         ClientRpcParams parametrosRpc = default)
     {
-        PongPartidaIniciadaRecibida?.Invoke(
-            clientIdRetador,
-            clientIdRival,
-            participantes
-        );
+        PongPartidaIniciadaRecibida?.Invoke(clientIdRetador, clientIdRival, participantes);
     }
 
     [ClientRpc]
@@ -951,11 +738,7 @@ public class NetworkLobbyServer : NetworkBehaviour
         int puntosDerecha,
         ClientRpcParams parametrosRpc = default)
     {
-        PongFinalizadoRecibido?.Invoke(
-            clientIdGanador,
-            puntosIzquierda,
-            puntosDerecha
-        );
+        PongFinalizadoRecibido?.Invoke(clientIdGanador, puntosIzquierda, puntosDerecha);
     }
 
     [ClientRpc]
@@ -963,8 +746,7 @@ public class NetworkLobbyServer : NetworkBehaviour
         int indiceJugadorTurno,
         int[] posicionesCasilleros,
         int valorDado,
-        ClientRpcParams parametrosRpc = default
-    )
+        ClientRpcParams parametrosRpc = default)
     {
         EstadoVisualActualizado?.Invoke(indiceJugadorTurno, posicionesCasilleros, valorDado);
     }
@@ -973,8 +755,7 @@ public class NetworkLobbyServer : NetworkBehaviour
     private void RecibirEstadisticasJugadoresClientRpc(
         int[] vueltasPorJugador,
         int[] correctasPorJugador,
-        ClientRpcParams parametrosRpc = default
-    )
+        ClientRpcParams parametrosRpc = default)
     {
         EstadisticasJugadoresActualizadas?.Invoke(vueltasPorJugador, correctasPorJugador);
     }
@@ -983,8 +764,7 @@ public class NetworkLobbyServer : NetworkBehaviour
     private void RecibirEstadoPartidaClientRpc(
         FixedString512Bytes estado,
         ulong clientIdDelTurno,
-        ClientRpcParams parametrosRpc = default
-    )
+        ClientRpcParams parametrosRpc = default)
     {
         EstadoPartidaRecibido?.Invoke(estado.ToString(), clientIdDelTurno);
     }
@@ -997,8 +777,7 @@ public class NetworkLobbyServer : NetworkBehaviour
         FixedString128Bytes opcion2,
         FixedString128Bytes opcion3,
         bool esPreguntaJuego,
-        ClientRpcParams parametrosRpc = default
-    )
+        ClientRpcParams parametrosRpc = default)
     {
         PreguntaRecibida?.Invoke(
             texto.ToString(),
@@ -1016,8 +795,7 @@ public class NetworkLobbyServer : NetworkBehaviour
     [ClientRpc]
     private void RecibirResultadoClientRpc(
         FixedString128Bytes mensaje,
-        ClientRpcParams parametrosRpc = default
-    )
+        ClientRpcParams parametrosRpc = default)
     {
         ResultadoRecibido?.Invoke(mensaje.ToString());
     }

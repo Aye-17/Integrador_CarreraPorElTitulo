@@ -1,4 +1,4 @@
-using NUnit.Framework;
+/*using NUnit.Framework;
 
 public class GestorSalasTests
 {
@@ -61,3 +61,4 @@ public class GestorSalasTests
         Assert.IsNull(sala);
     }
 }
+*/

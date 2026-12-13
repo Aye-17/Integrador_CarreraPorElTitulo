@@ -1170,16 +1170,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3dfaea2f9a79db54d8362d43596b832f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cara1: {x: -90, y: 0, z: 0}
-  cara2: {x: 0, y: 0, z: 90}
-  cara3: {x: 90, y: 0, z: 0}
-  cara4: {x: 0, y: 0, z: -90}
-  cara5: {x: 0, y: 0, z: 0}
-  cara6: {x: 180, y: 0, z: 0}
-  offsetDesdeJugador: {x: -1.5, y: 1, z: 0}
-  duracionGiro: 1.5
-  velocidadGiroAleatorio: 1200
-  tiempoLectura: 1.2
 --- !u!1 &132139311
 GameObject:
   m_ObjectHideFlags: 0
@@ -3723,8 +3713,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0e72a8ec673a0f4bbd52df77b6bfb8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  velocidadMovimiento: 5
-  offsetFicha: {x: -0.5, y: 0, z: -0.5}
 --- !u!1 &678388211
 GameObject:
   m_ObjectHideFlags: 0
@@ -3853,9 +3841,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eda0f9c2ce293ae4394ca832c224ef57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puntosParaGanar: 5
-  velocidadPelota: 550
-  velocidadPaleta: 650
 --- !u!1 &722599164
 GameObject:
   m_ObjectHideFlags: 0
@@ -4934,9 +4919,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1653040334}
+      - m_Target: {fileID: 1653040333}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: TirarDado
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6635,9 +6620,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba5cf3af1ede97f4cb76486c6d6b3756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  objetivo: {fileID: 0}
-  offset: {x: -2, y: 2, z: 2}
-  velocidadSuavizado: 5
 --- !u!1001 &1293949585
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6849,8 +6831,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0e72a8ec673a0f4bbd52df77b6bfb8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  velocidadMovimiento: 5
-  offsetFicha: {x: 0, y: 0, z: -0.5}
 --- !u!1 &1301439571
 GameObject:
   m_ObjectHideFlags: 0
@@ -8015,14 +7995,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad6bb9f8627871848a656a23f80855a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  textoTurno: {fileID: 76671985}
-  textoRojo: {fileID: 86202088}
-  textoAzul: {fileID: 469232822}
-  textoVerde: {fileID: 241971112}
-  textoAmarillo: {fileID: 2007644850}
-  cuadroResultado: {fileID: 0}
-  textoResultado: {fileID: 2063978304}
-  cartelIrABiblioteca: {fileID: 2800000, guid: 0a40af7845539084e810c05b1055e339, type: 3}
 --- !u!4 &1497192844
 Transform:
   m_ObjectHideFlags: 0
@@ -8186,17 +8158,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 560893b412336dd41b600d1a83147b4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  panelPregunta: {fileID: 79623013}
-  textoPregunta: {fileID: 1768011704}
-  textoTemporizador: {fileID: 53975346}
-  botonesOpciones:
-  - {fileID: 1301439575}
-  - {fileID: 2104247083}
-  - {fileID: 1377719534}
-  - {fileID: 1393298896}
-  archivoJson: {fileID: 4900000, guid: 2d51ff101ec3f8648a053572e7cef496, type: 3}
-  archivoJsonJuegos: {fileID: 4900000, guid: 42aa75eacece4ae29fcf76194adbf738, type: 3}
-  tiempoPorPregunta: 15
 --- !u!4 &1575084436
 Transform:
   m_ObjectHideFlags: 0
@@ -8229,8 +8190,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0e72a8ec673a0f4bbd52df77b6bfb8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  velocidadMovimiento: 5
-  offsetFicha: {x: 0, y: 0, z: 0}
 --- !u!1 &1594530242
 GameObject:
   m_ObjectHideFlags: 0
@@ -8793,7 +8752,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1653040335}
-  - component: {fileID: 1653040334}
   - component: {fileID: 1653040336}
   - component: {fileID: 1653040337}
   m_Layer: 0
@@ -8803,28 +8761,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1653040334
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1653040333}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4b6a219b7ff91df47baa631838ef0dd8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fichasVisuales3D:
-  - {fileID: 1584222819}
-  - {fileID: 1747961607}
-  - {fileID: 622245288}
-  - {fileID: 1300485048}
-  camaraPrincipalScript: {fileID: 1283801066}
-  dadoVisual: {fileID: 131177604}
-  contenedorCasillas: {fileID: 1027830374}
-  tableroManager: {fileID: 0}
-  miniJuegoManager: {fileID: 0}
 --- !u!4 &1653040335
 Transform:
   m_ObjectHideFlags: 0
@@ -8849,7 +8785,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1653040333}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e161ec5fbad2e044b8c8f7622b8958e9, type: 3}
+  m_Script: {fileID: 11500000, guid: f0c15ad8be9aaca4a97ad807a9cb80cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   texto2Jugadores: {fileID: 0}
@@ -8866,9 +8802,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 1653040333}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3204717dc5c85946beb856d4fa581b8, type: 3}
+  m_Script: {fileID: 11500000, guid: 12ed35c187f95bd4fb9b687f833d5e42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  fichasVisuales3D: []
+  camaraPrincipalScript: {fileID: 0}
+  dadoVisual: {fileID: 0}
+  contenedorCasillas: {fileID: 2019510983}
+  tableroManager: {fileID: 0}
+  miniJuegoManager: {fileID: 0}
 --- !u!1 &1708343602
 GameObject:
   m_ObjectHideFlags: 0
@@ -9132,7 +9074,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1653040336}
-        m_TargetAssemblyTypeName: MenuPrincipal, Assembly-CSharp
+        m_TargetAssemblyTypeName: MenuBotones, Assembly-CSharp
         m_MethodName: SalirDelJuego
         m_Mode: 1
         m_Arguments:
@@ -9198,8 +9140,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0e72a8ec673a0f4bbd52df77b6bfb8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  velocidadMovimiento: 5
-  offsetFicha: {x: -0.5, y: 0, z: 0}
 --- !u!1 &1767954105
 GameObject:
   m_ObjectHideFlags: 0

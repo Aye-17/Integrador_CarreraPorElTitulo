@@ -4,6 +4,7 @@ using Unity.Netcode.Transports.UTP;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>Botones para crear un host o unirse como cliente.</summary>
 public class NetworkBootstrap : MonoBehaviour
 {
     [Header("Interfaz")]
@@ -25,10 +26,7 @@ public class NetworkBootstrap : MonoBehaviour
 
         if (networkManager == null || transporte == null)
         {
-            CambiarEstado(
-                "Error: falta NetworkManager o UnityTransport."
-            );
-
+            CambiarEstado("Error: falta NetworkManager o UnityTransport.");
             return;
         }
 
@@ -38,69 +36,43 @@ public class NetworkBootstrap : MonoBehaviour
 
     private void OnEnable()
     {
-        if (networkManager == null)
-        {
-            return;
-        }
+        if (networkManager == null) return;
 
-        networkManager.OnClientConnectedCallback +=
-            AlConectarCliente;
-
-        networkManager.OnClientDisconnectCallback +=
-            AlDesconectarCliente;
+        networkManager.OnClientConnectedCallback += AlConectarCliente;
+        networkManager.OnClientDisconnectCallback += AlDesconectarCliente;
     }
 
     private void OnDisable()
     {
-        if (networkManager == null)
-        {
-            return;
-        }
+        if (networkManager == null) return;
 
-        networkManager.OnClientConnectedCallback -=
-            AlConectarCliente;
-
-        networkManager.OnClientDisconnectCallback -=
-            AlDesconectarCliente;
+        networkManager.OnClientConnectedCallback -= AlConectarCliente;
+        networkManager.OnClientDisconnectCallback -= AlDesconectarCliente;
     }
 
     public void CrearHost()
     {
         if (networkManager.IsListening)
         {
-            CambiarEstado(
-                "Ya existe una conexión activa."
-            );
-
+            CambiarEstado("Ya existe una conexión activa.");
             return;
         }
 
-        transporte.SetConnectionData(
-            "127.0.0.1",
-            puerto,
-            "0.0.0.0"
-        );
+        transporte.SetConnectionData("127.0.0.1", puerto, "0.0.0.0");
 
-        bool inicioCorrecto =
-            networkManager.StartHost();
+        bool inicioCorrecto = networkManager.StartHost();
 
         CambiarEstado(
             inicioCorrecto
-                ? $"Host creado. Cliente ID: " +
-                $"{networkManager.LocalClientId}. " +
-                $"Puerto: {puerto}"
-                : "No se pudo crear el host."
-        );
+                ? $"Host creado. Cliente ID: {networkManager.LocalClientId}. Puerto: {puerto}"
+                : "No se pudo crear el host.");
     }
 
     public void UnirseComoCliente()
     {
         if (networkManager.IsListening)
         {
-            CambiarEstado(
-                "Ya existe una conexión activa."
-            );
-
+            CambiarEstado("Ya existe una conexión activa.");
             return;
         }
 
@@ -108,66 +80,37 @@ public class NetworkBootstrap : MonoBehaviour
 
         if (string.IsNullOrWhiteSpace(ipHost))
         {
-            CambiarEstado(
-                "Ingresá la IP del host."
-            );
-
+            CambiarEstado("Ingresá la IP del host.");
             return;
         }
 
-        transporte.SetConnectionData(
-            ipHost,
-            puerto
-        );
+        transporte.SetConnectionData(ipHost, puerto);
 
-        bool inicioCorrecto =
-            networkManager.StartClient();
+        bool inicioCorrecto = networkManager.StartClient();
 
         CambiarEstado(
             inicioCorrecto
                 ? $"Conectando a {ipHost}:{puerto}..."
-                : "No se pudo iniciar el cliente."
-        );
+                : "No se pudo iniciar el cliente.");
     }
 
-    private void AlConectarCliente(
-        ulong clientId)
+    private void AlConectarCliente(ulong clientId)
     {
-        if (
-            clientId !=
-            networkManager.LocalClientId
-        )
-        {
-            return;
-        }
+        if (clientId != networkManager.LocalClientId) return;
 
-        CambiarEstado(
-            $"Conectado. Cliente ID: {clientId}"
-        );
+        CambiarEstado($"Conectado. Cliente ID: {clientId}");
     }
 
-    private void AlDesconectarCliente(
-        ulong clientId)
+    private void AlDesconectarCliente(ulong clientId)
     {
-        if (
-            clientId !=
-            networkManager.LocalClientId
-        )
-        {
-            return;
-        }
+        if (clientId != networkManager.LocalClientId) return;
 
-        CambiarEstado(
-            "Conexión finalizada."
-        );
+        CambiarEstado("Conexión finalizada.");
     }
 
-    private void CambiarEstado(
-        string mensaje)
+    private void CambiarEstado(string mensaje)
     {
-        Debug.Log(
-            $"[RED] {mensaje}"
-        );
+        Debug.Log($"[RED] {mensaje}");
 
         if (textoEstado != null)
         {

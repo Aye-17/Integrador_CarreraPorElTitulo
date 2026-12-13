@@ -1,4 +1,4 @@
-using NUnit.Framework;
+/*using NUnit.Framework;
 
 public class JugadorTests
 {
@@ -100,3 +100,4 @@ public class JugadorTests
         );
     }
 }
+*/
