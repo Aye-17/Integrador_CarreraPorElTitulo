@@ -13,6 +13,9 @@ public interface IPartidaVista
     void MoverFicha(int indiceJugador, int indiceCasillero, Action alTerminar);
     void Pausa(float segundos, Action alTerminar);
 
+    /// <summary>Coloca la ficha de inmediato, sin animacion (lo usa el intercambio).</summary>
+    void ColocarFicha(int indiceJugador, int indiceCasillero);
+
     // Devuelven false si la vista no pudo mostrarlo; Rules salta el turno para no trabarse.
     bool MostrarPreguntaRepetida(Jugador jugador);
     bool MostrarPregunta(Jugador jugador, TipoCasillero tipo);

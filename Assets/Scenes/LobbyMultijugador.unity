@@ -1500,6 +1500,7 @@ GameObject:
   - component: {fileID: 743609532}
   - component: {fileID: 743609534}
   - component: {fileID: 743609535}
+  - component: {fileID: 743609536}
   m_Layer: 0
   m_Name: LobbyServidor
   m_TagString: Untagged
@@ -1571,6 +1572,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 339d532ad9c28af4aaea5509ff94a1ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &743609536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743609531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4da39f78c335555499b9a63b4fbcdb82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &778613935

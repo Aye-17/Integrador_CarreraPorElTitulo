@@ -5,5 +5,6 @@ public enum TipoEventoPartida
     DadoLanzado,
     PreguntaPendiente,
     MinijuegoPendiente,
+    IntercambioRealizado,
     Victoria
 }

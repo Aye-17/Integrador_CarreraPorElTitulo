@@ -25,6 +25,8 @@ public class NetworkLobbyServer : NetworkBehaviour
     public event Action<string> ResumenActualizado;
     public event Action<string> ResultadoRecibido;
     public event Action<int, int[], int> EstadoVisualActualizado;
+    /// <summary>Solo en el servidor: se dispara despues de difundir el estado a una sala.</summary>
+    public event Action<Sala, PartidaServidor> EstadoPartidaDifundido;
     public event Action<int[], int[]> EstadisticasJugadoresActualizadas;
     public event Action<ulong, ulong[]> SeleccionPongRecibida;
     public event Action<ulong, ulong, ulong[]> PongPartidaIniciadaRecibida;
@@ -401,7 +403,7 @@ public class NetworkLobbyServer : NetworkBehaviour
         EnviarEstadoPartidaASala(sala, partida, evento, clientId);
     }
 
-    private void EnviarEstadoPartidaASala(
+    public void EnviarEstadoPartidaASala(
         Sala sala,
         PartidaServidor partida,
         EventoPartidaServidor evento,
@@ -466,6 +468,21 @@ public class NetworkLobbyServer : NetworkBehaviour
         {
             FinalizarPartidaEnRed(sala, partida);
         }
+
+        EstadoPartidaDifundido?.Invoke(sala, partida);
+    }
+
+    /// <summary>Busca la sala y la partida en curso de un cliente (solo servidor).</summary>
+    public bool TryObtenerPartida(ulong clientId, out Sala sala, out PartidaServidor partida)
+    {
+        sala = null;
+        partida = null;
+
+        if (!salaPorCliente.TryGetValue(clientId, out string idSala)) return false;
+        if (!partidasPorSala.TryGetValue(idSala, out partida)) return false;
+
+        sala = gestorSalas.ObtenerSala(idSala);
+        return sala != null;
     }
 
     // ===================================================================
@@ -713,7 +730,7 @@ public class NetworkLobbyServer : NetworkBehaviour
         resumenSalas.Value = new FixedString512Bytes(ResumenSalas.Construir(gestorSalas));
     }
 
-    private void EnviarResultadoACliente(ulong clientId, string mensaje)
+    public void EnviarResultadoACliente(ulong clientId, string mensaje)
     {
         RecibirResultadoClientRpc(
             new FixedString128Bytes(mensaje ?? ""),
@@ -721,7 +738,7 @@ public class NetworkLobbyServer : NetworkBehaviour
         );
     }
 
-    private static ulong[] ObtenerDestinatariosSala(Sala sala)
+    public static ulong[] ObtenerDestinatariosSala(Sala sala)
     {
         List<ulong> destinatarios = new List<ulong>();
         destinatarios.AddRange(sala.Jugadores);
@@ -729,7 +746,7 @@ public class NetworkLobbyServer : NetworkBehaviour
         return destinatarios.ToArray();
     }
 
-    private static ClientRpcParams CrearParametrosCliente(ulong[] destinatarios)
+    public static ClientRpcParams CrearParametrosCliente(ulong[] destinatarios)
     {
         return new ClientRpcParams
         {

@@ -76,6 +76,12 @@ public class GameManager : MonoBehaviour
             // La red manda el estado; aca solo se refleja en pantalla.
             escena.ActivarFichas(0);
             sincronizadorRed = new SincronizadorVisualRed(escena, fichasVisuales3D.Length);
+
+            if (IntercambioRed.Instance != null)
+            {
+                IntercambioRed.Instance.IntercambioRealizado += AlIntercambiarEnRed;
+            }
+
             return;
         }
 
@@ -84,6 +90,11 @@ public class GameManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (IntercambioRed.Instance != null)
+        {
+            IntercambioRed.Instance.IntercambioRealizado -= AlIntercambiarEnRed;
+        }
+
         if (UIPreguntas.Instancia != null)
         {
             UIPreguntas.Instancia.RespuestaProcesada -= AlResponderPregunta;
@@ -160,6 +171,33 @@ public class GameManager : MonoBehaviour
     public void SincronizarEstadoDesdeRed(int indiceJugadorTurno, int[] posicionesCasilleros, int valorDado)
     {
         sincronizadorRed?.Aplicar(indiceJugadorTurno, posicionesCasilleros, valorDado);
+    }
+
+    // ------------------------------------------------------------ Intercambio (local)
+
+    public bool PuedeUsarIntercambio()
+    {
+        return controlador != null && controlador.PuedeUsarIntercambio();
+    }
+
+    public ResultadoIntercambio UsarIntercambio(int indiceObjetivo)
+    {
+        if (controlador == null) return ResultadoIntercambio.NoEsMomento;
+        return controlador.UsarIntercambio(indiceObjetivo);
+    }
+
+    public int UsosDeIntercambioRestantes()
+    {
+        if (controlador == null) return 0;
+        return controlador.UsosDeIntercambioRestantes(controlador.ObtenerJugadorActual());
+    }
+
+    private void AlIntercambiarEnRed(int indiceA, int indiceB, int casilleroA, int casilleroB, string mensaje)
+    {
+        if (sincronizadorRed != null)
+        {
+            sincronizadorRed.AplicarIntercambio(indiceA, indiceB, casilleroA, casilleroB);
+        }
     }
 
     public Jugador ObtenerJugador(int indice)

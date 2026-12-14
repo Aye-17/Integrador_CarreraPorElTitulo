@@ -14,6 +14,9 @@ public static class ReglasJuego
     /// <summary>Opcion que se envia cuando se acaba el tiempo de una pregunta (cuenta como incorrecta).</summary>
     public const int OpcionTiempoAgotado = -1;
 
+    /// <summary>Veces que cada jugador puede usar el intercambio de posiciones por partida.</summary>
+    public const int UsosIntercambioPorJugador = 1;
+
     public const int MinimoJugadores = 2;
     public const int MaximoJugadores = 4;
 

@@ -13,6 +13,15 @@ public class SincronizadorVisualRed
         this.cantidadFichas = cantidadFichas;
     }
 
+    /// <summary>Teletransporta las dos fichas intercambiadas.</summary>
+    public void AplicarIntercambio(int indiceA, int indiceB, int casilleroA, int casilleroB)
+    {
+        if (escena.CantidadCasilleros == 0) return;
+
+        escena.ColocarFicha(indiceA, casilleroA);
+        escena.ColocarFicha(indiceB, casilleroB);
+    }
+
     public void Aplicar(int indiceJugadorTurno, int[] posicionesCasilleros, int valorDado)
     {
         if (escena.CantidadCasilleros == 0) return;

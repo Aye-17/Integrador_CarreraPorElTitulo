@@ -13,6 +13,7 @@ public class ControladorPartida
     private readonly GestorVueltas gestorVueltas;
     private readonly IPartidaVista vista;
     private readonly IGeneradorAleatorio azar;
+    private readonly SistemaIntercambio intercambio;
 
     private int jugadorActual;
     private bool dadoTiradoEsteTurno;
@@ -32,6 +33,7 @@ public class ControladorPartida
         this.vista = vista;
         this.azar = azar;
         gestorVueltas = new GestorVueltas(configuracion);
+        intercambio = new SistemaIntercambio(tablero.Cantidad);
 
         for (int i = 0; i < cantidadJugadores; i++)
         {
@@ -243,6 +245,39 @@ public class ControladorPartida
     public void RegistrarGanadorMinijuego(Jugador ganador)
     {
         ganador?.SumarRespuestaPorMinijuego();
+    }
+
+    // ------------------------------------------------------------ Intercambio
+
+    /// <summary>Solo antes de tirar el dado, en el turno propio.</summary>
+    public bool PuedeUsarIntercambio()
+    {
+        if (JuegoTerminado || EsperandoRespuesta || dadoTiradoEsteTurno) return false;
+        return intercambio.PuedeUsar(ObtenerJugadorActual());
+    }
+
+    public int UsosDeIntercambioRestantes(Jugador jugador)
+    {
+        return intercambio.UsosRestantes(jugador);
+    }
+
+    public ResultadoIntercambio UsarIntercambio(int indiceObjetivo)
+    {
+        if (JuegoTerminado || EsperandoRespuesta || dadoTiradoEsteTurno)
+            return ResultadoIntercambio.NoEsMomento;
+
+        Jugador solicitante = ObtenerJugadorActual();
+        Jugador objetivo = ObtenerJugador(indiceObjetivo);
+
+        ResultadoIntercambio resultado = intercambio.Intercambiar(solicitante, objetivo);
+
+        if (resultado == ResultadoIntercambio.Realizado)
+        {
+            vista.ColocarFicha(jugadores.IndexOf(solicitante), solicitante.PosicionActualId);
+            vista.ColocarFicha(indiceObjetivo, objetivo.PosicionActualId);
+        }
+
+        return resultado;
     }
 
     /// <summary>Tambien lo usa el minijuego al terminar.</summary>

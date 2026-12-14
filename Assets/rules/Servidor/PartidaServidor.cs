@@ -10,6 +10,7 @@ public class PartidaServidor
 {
     private readonly GestorVueltas gestorVueltas;
     private readonly Tablero tablero;
+    private readonly SistemaIntercambio intercambio;
     private readonly List<Jugador> jugadores = new List<Jugador>();
     private readonly List<ulong> clientIds = new List<ulong>();
     private readonly Dictionary<ulong, int> indiceJugadorPorClientId = new Dictionary<ulong, int>();
@@ -77,6 +78,7 @@ public class PartidaServidor
 
         gestorVueltas = new GestorVueltas(configuracionPartida);
         tablero = Tablero.Crear(cantidadCasilleros);
+        intercambio = new SistemaIntercambio(tablero.Cantidad);
 
         for (int i = 0; i < idsDeClientes.Count; i++)
         {
@@ -434,6 +436,68 @@ public class PartidaServidor
             TipoEventoPartida.TurnoCambiado,
             $"{jugador.Nombre} comenzó una nueva vuelta.",
             resultadoDado,
+            ClientIdDelTurno);
+    }
+
+    // ------------------------------------------------------------ Intercambio
+
+    public IReadOnlyList<ulong> ClientIds => clientIds;
+
+    public int IndiceDe(ulong clientId)
+    {
+        int indice;
+        return indiceJugadorPorClientId.TryGetValue(clientId, out indice) ? indice : -1;
+    }
+
+    /// <summary>El intercambio solo se puede usar en el turno propio, antes de tirar el dado.</summary>
+    public bool PuedeIntercambiarAhora(int indiceJugador)
+    {
+        if (Fase != FasePartidaServidor.EsperandoDado) return false;
+        if (indiceJugador != indiceJugadorActual) return false;
+        return intercambio.PuedeUsar(jugadores[indiceJugador]);
+    }
+
+    public bool YaUsoIntercambio(int indiceJugador)
+    {
+        return intercambio.UsosRestantes(jugadores[indiceJugador]) <= 0;
+    }
+
+    public EventoPartidaServidor SolicitarIntercambio(ulong clientId, int indiceObjetivo)
+    {
+        if (Fase != FasePartidaServidor.EsperandoDado)
+        {
+            return EventoPartidaServidor.AccionInvalida(
+                MensajesIntercambio.Describir(ResultadoIntercambio.NoEsMomento), ClientIdDelTurno);
+        }
+
+        if (clientId != ClientIdDelTurno)
+        {
+            return EventoPartidaServidor.AccionInvalida("No es tu turno.", ClientIdDelTurno);
+        }
+
+        if (indiceObjetivo < 0 || indiceObjetivo >= jugadores.Count)
+        {
+            return EventoPartidaServidor.AccionInvalida(
+                MensajesIntercambio.Describir(ResultadoIntercambio.ObjetivoInvalido), ClientIdDelTurno);
+        }
+
+        Jugador solicitante = jugadores[indiceJugadorActual];
+        Jugador objetivo = jugadores[indiceObjetivo];
+
+        ResultadoIntercambio resultado = intercambio.Intercambiar(solicitante, objetivo);
+
+        if (resultado != ResultadoIntercambio.Realizado)
+        {
+            return EventoPartidaServidor.AccionInvalida(
+                MensajesIntercambio.Describir(resultado), ClientIdDelTurno);
+        }
+
+        registro.Info($"[PARTIDA SERVIDOR] Intercambio: {solicitante.Nombre} <-> {objetivo.Nombre}");
+
+        return EventoPartidaServidor.Crear(
+            TipoEventoPartida.IntercambioRealizado,
+            MensajesIntercambio.Realizado(solicitante.Nombre, objetivo.Nombre),
+            0,
             ClientIdDelTurno);
     }
 

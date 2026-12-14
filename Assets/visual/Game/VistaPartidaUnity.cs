@@ -43,6 +43,11 @@ public class VistaPartidaUnity : IPartidaVista
         escena.MoverFicha(indiceJugador, indiceCasillero, alTerminar);
     }
 
+    public void ColocarFicha(int indiceJugador, int indiceCasillero)
+    {
+        escena.ColocarFicha(indiceJugador, indiceCasillero);
+    }
+
     public void Pausa(float segundos, Action alTerminar)
     {
         corrutinas.StartCoroutine(EsperarYEjecutar(segundos, alTerminar));
