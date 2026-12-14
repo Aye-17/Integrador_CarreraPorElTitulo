@@ -200,6 +200,11 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public TipoEventoGlobal EventoGlobalActivo()
+    {
+        return controlador != null ? controlador.EventoGlobalActivo : TipoEventoGlobal.Ninguno;
+    }
+
     public Jugador ObtenerJugador(int indice)
     {
         return controlador?.ObtenerJugador(indice);

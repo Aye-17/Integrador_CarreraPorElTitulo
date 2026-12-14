@@ -14,9 +14,12 @@ public class ControladorPartida
     private readonly IPartidaVista vista;
     private readonly IGeneradorAleatorio azar;
     private readonly SistemaIntercambio intercambio;
+    private readonly SistemaEventosGlobales eventos = new SistemaEventosGlobales();
 
     private int jugadorActual;
     private bool dadoTiradoEsteTurno;
+
+    public TipoEventoGlobal EventoGlobalActivo => eventos.Activo;
 
     public bool EsperandoRespuesta { get; private set; }
     public bool JuegoTerminado { get; private set; }
@@ -103,7 +106,7 @@ public class ControladorPartida
         vista.LanzarDado(jugadorActual, resultado, () =>
         {
             EsperandoRespuesta = false;
-            ContinuarMovimiento(jugador, resultado);
+            ContinuarMovimiento(jugador, eventos.AjustarMovimiento(resultado));
         });
     }
 
@@ -307,6 +310,7 @@ public class ControladorPartida
 
         dadoTiradoEsteTurno = false;
         jugadorActual = (jugadorActual + 1) % jugadores.Count;
+        eventos.AlCambiarTurno(jugadorActual);
 
         vista.MostrarTurno(jugadorActual);
     }

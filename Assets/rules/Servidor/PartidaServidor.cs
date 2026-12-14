@@ -11,6 +11,8 @@ public class PartidaServidor
     private readonly GestorVueltas gestorVueltas;
     private readonly Tablero tablero;
     private readonly SistemaIntercambio intercambio;
+    private readonly SistemaEventosGlobales eventos = new SistemaEventosGlobales();
+    private bool cambioEventoGlobalPendiente;
     private readonly List<Jugador> jugadores = new List<Jugador>();
     private readonly List<ulong> clientIds = new List<ulong>();
     private readonly Dictionary<ulong, int> indiceJugadorPorClientId = new Dictionary<ulong, int>();
@@ -25,6 +27,16 @@ public class PartidaServidor
 
     public FasePartidaServidor Fase { get; private set; }
     public IReadOnlyList<Jugador> Jugadores => jugadores;
+    public TipoEventoGlobal EventoGlobalActivo => eventos.Activo;
+
+    /// <summary>True una sola vez despues de que el evento global cambio (empezo o termino).</summary>
+    public bool TomarCambioEventoGlobal()
+    {
+        bool cambio = cambioEventoGlobalPendiente;
+        cambioEventoGlobalPendiente = false;
+        return cambio;
+    }
+
     public ulong ClientIdDelTurno => clientIds[indiceJugadorActual];
 
     public PartidaServidor(
@@ -186,7 +198,7 @@ public class PartidaServidor
             resultadoDado = TirarDado(jugador);
         }
 
-        jugador.Moverse(resultadoDado, tablero.Cantidad);
+        jugador.Moverse(eventos.AjustarMovimiento(resultadoDado), tablero.Cantidad);
 
         registro.Info(
             $"[PARTIDA SERVIDOR] {jugador.Nombre} avanzó. " +
@@ -535,6 +547,12 @@ public class PartidaServidor
     {
         indiceJugadorActual = (indiceJugadorActual + 1) % jugadores.Count;
         Fase = FasePartidaServidor.EsperandoDado;
+
+        if (eventos.AlCambiarTurno(indiceJugadorActual))
+        {
+            cambioEventoGlobalPendiente = true;
+            registro.Info($"[PARTIDA SERVIDOR] Evento global: {eventos.Activo}");
+        }
 
         registro.Info(
             $"[PARTIDA SERVIDOR] Turno cambiado. " +

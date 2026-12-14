@@ -17,6 +17,11 @@ public static class ReglasJuego
     /// <summary>Veces que cada jugador puede usar el intercambio de posiciones por partida.</summary>
     public const int UsosIntercambioPorJugador = 1;
 
+    /// <summary>Cada cuantas rondas completas se activa un evento global.</summary>
+    public const int RondasEntreEventos = 1;
+    public const int ModificadorVerano = 1;
+    public const int ModificadorInvierno = -1;
+
     public const int MinimoJugadores = 2;
     public const int MaximoJugadores = 4;
 
