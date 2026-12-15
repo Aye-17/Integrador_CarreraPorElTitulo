@@ -154,6 +154,12 @@ public class UIJuego : MonoBehaviour
         {
             ActualizarInterfaz();
         }
+
+        if (respuestaCorrecta)
+            MusicManager.Instancia?.ReproducirCorrecto();
+        else
+            MusicManager.Instancia?.ReproducirIncorrecto();
+        
     }
 
     public void MostrarMovimientoEspecial(Jugador jugador, int cantidadCasilleros)

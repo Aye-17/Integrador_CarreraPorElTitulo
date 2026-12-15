@@ -277,6 +277,7 @@ GameObject:
   - component: {fileID: 529535151}
   - component: {fileID: 529535150}
   - component: {fileID: 529535149}
+  - component: {fileID: 529535152}
   m_Layer: 5
   m_Name: Salir
   m_TagString: Untagged
@@ -301,7 +302,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 423.84753, y: 246.20184}
+  m_AnchoredPosition: {x: 441, y: 195}
   m_SizeDelta: {x: 72.3773, y: 47.9915}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &529535149
@@ -398,6 +399,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 529535147}
   m_CullTransparentMesh: 1
+--- !u!114 &529535152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 529535147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36f0687b161f91d4191ce4f45900e818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &695420221
 GameObject:
   m_ObjectHideFlags: 0
@@ -410,6 +423,7 @@ GameObject:
   - component: {fileID: 695420225}
   - component: {fileID: 695420224}
   - component: {fileID: 695420223}
+  - component: {fileID: 695420226}
   m_Layer: 5
   m_Name: VolverAlMenu
   m_TagString: Untagged
@@ -531,6 +545,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 695420221}
   m_CullTransparentMesh: 1
+--- !u!114 &695420226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 695420221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36f0687b161f91d4191ce4f45900e818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &710845616
 GameObject:
   m_ObjectHideFlags: 0
@@ -820,6 +846,7 @@ GameObject:
   - component: {fileID: 930565910}
   - component: {fileID: 930565909}
   - component: {fileID: 930565908}
+  - component: {fileID: 930565911}
   m_Layer: 5
   m_Name: SalirDelJuego
   m_TagString: Untagged
@@ -941,6 +968,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 930565906}
   m_CullTransparentMesh: 1
+--- !u!114 &930565911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930565906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36f0687b161f91d4191ce4f45900e818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1189373316
 GameObject:
   m_ObjectHideFlags: 0

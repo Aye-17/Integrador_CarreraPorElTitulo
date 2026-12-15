@@ -191,6 +191,7 @@ public class UIEventoGlobal : MonoBehaviour
         fondoCartel.color = ColorDe(tipo);
         cartel.SetActive(true);
         ocultarCartelEn = Time.unscaledTime + SegundosCartel;
+        MusicManager.Instancia?.ReproducirEventoGlobal();
     }
 
     private Color ColorDe(TipoEventoGlobal tipo)

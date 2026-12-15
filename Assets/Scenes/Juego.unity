@@ -5360,6 +5360,7 @@ GameObject:
   - component: {fileID: 890271767}
   - component: {fileID: 890271766}
   - component: {fileID: 890271765}
+  - component: {fileID: 890271768}
   m_Layer: 5
   m_Name: BotonDado
   m_TagString: Untagged
@@ -5481,6 +5482,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 890271763}
   m_CullTransparentMesh: 1
+--- !u!114 &890271768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 890271763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36f0687b161f91d4191ce4f45900e818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &907021309
 GameObject:
   m_ObjectHideFlags: 0
@@ -7360,6 +7373,7 @@ GameObject:
   - component: {fileID: 1301439574}
   - component: {fileID: 1301439573}
   - component: {fileID: 1301439575}
+  - component: {fileID: 1301439576}
   m_Layer: 5
   m_Name: Boton1
   m_TagString: Untagged
@@ -7469,6 +7483,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1301439576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1301439571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36f0687b161f91d4191ce4f45900e818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1316045108
 GameObject:
   m_ObjectHideFlags: 0
@@ -8304,6 +8330,7 @@ GameObject:
   - component: {fileID: 1377719533}
   - component: {fileID: 1377719532}
   - component: {fileID: 1377719534}
+  - component: {fileID: 1377719535}
   m_Layer: 5
   m_Name: Boton3
   m_TagString: Untagged
@@ -8413,6 +8440,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1377719535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377719530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36f0687b161f91d4191ce4f45900e818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1379512460
 GameObject:
   m_ObjectHideFlags: 0
@@ -8508,6 +8547,7 @@ GameObject:
   - component: {fileID: 1393298898}
   - component: {fileID: 1393298897}
   - component: {fileID: 1393298896}
+  - component: {fileID: 1393298900}
   m_Layer: 5
   m_Name: Boton4
   m_TagString: Untagged
@@ -8617,6 +8657,18 @@ RectTransform:
   m_AnchoredPosition: {x: 179, y: -77}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1393298900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1393298895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36f0687b161f91d4191ce4f45900e818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1493086399
 GameObject:
   m_ObjectHideFlags: 0
@@ -9828,6 +9880,7 @@ GameObject:
   - component: {fileID: 1734364436}
   - component: {fileID: 1734364435}
   - component: {fileID: 1734364434}
+  - component: {fileID: 1734364437}
   m_Layer: 5
   m_Name: IrAlMenu
   m_TagString: Untagged
@@ -9949,6 +10002,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1734364432}
   m_CullTransparentMesh: 1
+--- !u!114 &1734364437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1734364432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36f0687b161f91d4191ce4f45900e818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1747961606 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: faf76f52e62028149a898c30d9b0499b, type: 3}
@@ -10332,6 +10397,7 @@ GameObject:
   - component: {fileID: 1806742181}
   - component: {fileID: 1806742180}
   - component: {fileID: 1806742179}
+  - component: {fileID: 1806742182}
   m_Layer: 5
   m_Name: Salir
   m_TagString: Untagged
@@ -10453,6 +10519,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1806742177}
   m_CullTransparentMesh: 1
+--- !u!114 &1806742182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806742177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36f0687b161f91d4191ce4f45900e818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1824123283
 GameObject:
   m_ObjectHideFlags: 0
@@ -11885,6 +11963,7 @@ GameObject:
   - component: {fileID: 2104247082}
   - component: {fileID: 2104247081}
   - component: {fileID: 2104247083}
+  - component: {fileID: 2104247084}
   m_Layer: 5
   m_Name: Boton2
   m_TagString: Untagged
@@ -11994,6 +12073,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2104247084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2104247079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36f0687b161f91d4191ce4f45900e818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2117680631
 GameObject:
   m_ObjectHideFlags: 0

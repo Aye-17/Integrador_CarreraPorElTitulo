@@ -237,5 +237,9 @@ public class UIIntercambio : MonoBehaviour
         textoAviso.text = mensaje;
         textoAviso.gameObject.SetActive(true);
         ocultarAvisoEn = Time.unscaledTime + SegundosAviso;
+        MusicManager.Instancia?.ReproducirIntercambio();
+        MusicManager.Instancia?.ReproducirDado();
     }
+
+
 }
