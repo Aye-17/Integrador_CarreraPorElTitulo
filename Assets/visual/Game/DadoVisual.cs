@@ -30,8 +30,19 @@ public class DadoVisual : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        // En reposo el dado no se ve: solo aparece mientras se lanza, junto a la ficha.
+        if (!enTirada) gameObject.SetActive(false);
+    }
+
+    private bool enTirada;
+
     public void Lanzar(int resultado, Transform objetivo, Action alTerminar)
     {
+        StopAllCoroutines();
+        enTirada = true;
+        SeguirObjetivo(objetivo);
         StartCoroutine(RutinaGirarDado(resultado, objetivo, alTerminar));
     }
 
@@ -57,7 +68,9 @@ public class DadoVisual : MonoBehaviour
         // 3. Tiempo para leer el numero
         yield return new WaitForSeconds(tiempoLectura);
 
-        // 4. Terminar
+        // 4. Terminar: se oculta antes de avisar
+        enTirada = false;
+        gameObject.SetActive(false);
         alTerminar?.Invoke();
     }
 

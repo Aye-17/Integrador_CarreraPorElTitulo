@@ -18,7 +18,7 @@ public static class ReglasJuego
     public const int UsosIntercambioPorJugador = 1;
 
     /// <summary>Cada cuantas rondas completas se activa un evento global.</summary>
-    public const int RondasEntreEventos = 1;
+    public const int RondasEntreEventos = 3;
     public const int ModificadorVerano = 1;
     public const int ModificadorInvierno = -1;
 

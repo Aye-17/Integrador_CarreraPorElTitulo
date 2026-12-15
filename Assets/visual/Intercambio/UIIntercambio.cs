@@ -12,9 +12,15 @@ using UnityEngine.UI;
 /// </summary>
 public class UIIntercambio : MonoBehaviour
 {
-    [Header("Boton (esquina inferior izquierda)")]
-    [SerializeField] private Vector2 posicionBoton = new Vector2(190f, 90f);
-    [SerializeField] private Vector2 tamanoBoton = new Vector2(340f, 80f);
+    [Header("Aspecto: arrastrar un boton existente (ej. TIRAR DADO) para copiar su estilo")]
+    [SerializeField] private Button botonPlantilla;
+
+    [Header("Boton (esquina inferior derecha, en pixeles del canvas 1920x1080)")]
+    [SerializeField] private Vector2 posicionBotonIntercambio = new Vector2(-220f, 70f);
+    [SerializeField] private Vector2 tamanoBotonIntercambio = new Vector2(380f, 90f);
+    [SerializeField] private int tamanoLetraBoton = 28;
+
+    private EstiloUI estilo;
 
     private const float SegundosAviso = 3.5f;
     private const float IntervaloRefresco = 0.2f;
@@ -38,6 +44,8 @@ public class UIIntercambio : MonoBehaviour
         bool enRed = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
         fuente = enRed ? new FuenteIntercambioRed() : (IFuenteIntercambio)new FuenteIntercambioLocal();
         fuente.Aviso += MostrarAviso;
+
+        estilo = EstiloUI.Desde(botonPlantilla);
 
         ConstruirInterfaz();
         Refrescar();
@@ -80,20 +88,29 @@ public class UIIntercambio : MonoBehaviour
         // Boton principal
         botonObjeto = ConstructorUI.CrearBoton(canvas.transform, "BotonIntercambio", "INTERCAMBIAR POSICIÓN");
         RectTransform rectBoton = botonObjeto.GetComponent<RectTransform>();
-        rectBoton.anchorMin = Vector2.zero;
-        rectBoton.anchorMax = Vector2.zero;
+        rectBoton.anchorMin = new Vector2(1f, 0f);
+        rectBoton.anchorMax = new Vector2(1f, 0f);
         rectBoton.pivot = new Vector2(0.5f, 0.5f);
-        rectBoton.sizeDelta = tamanoBoton;
-        rectBoton.anchoredPosition = posicionBoton;
+        rectBoton.sizeDelta = tamanoBotonIntercambio;
+        rectBoton.anchoredPosition = posicionBotonIntercambio;
 
         boton = botonObjeto.GetComponent<Button>();
         imagenBoton = botonObjeto.GetComponent<Image>();
         textoBoton = botonObjeto.GetComponentInChildren<TextMeshProUGUI>();
-        textoBoton.fontSize = 24;
+        textoBoton.fontSize = tamanoLetraBoton;
+        textoBoton.enableWordWrapping = false;
+        textoBoton.enableAutoSizing = true;
+        textoBoton.fontSizeMax = tamanoLetraBoton;
+        textoBoton.fontSizeMin = 14f;
+        if (estilo != null) estilo.AplicarABoton(botonObjeto);
         boton.onClick.AddListener(AlPulsarBoton);
 
         // Panel de seleccion
         panelSeleccion = ConstructorUI.CrearPanel(canvas.transform, "PanelIntercambio");
+        if (estilo != null && estilo.AplicarFondo(panelSeleccion.GetComponent<Image>()))
+        {
+            panelSeleccion.GetComponent<Image>().color = new Color(0.85f, 0.85f, 0.85f, 1f);
+        }
         ConstructorUI.Centrar(panelSeleccion.GetComponent<RectTransform>(), new Vector2(620, 520), Vector2.zero);
 
         TextMeshProUGUI titulo = ConstructorUI.CrearTexto(
@@ -107,6 +124,7 @@ public class UIIntercambio : MonoBehaviour
 
         GameObject cancelar = ConstructorUI.CrearBoton(panelSeleccion.transform, "Cancelar", "CANCELAR");
         ConstructorUI.Centrar(cancelar.GetComponent<RectTransform>(), new Vector2(260, 65), new Vector2(0, -210));
+        if (estilo != null) estilo.AplicarABoton(cancelar);
         cancelar.GetComponent<Button>().onClick.AddListener(() => panelSeleccion.SetActive(false));
 
         panelSeleccion.SetActive(false);
@@ -137,7 +155,14 @@ public class UIIntercambio : MonoBehaviour
         }
 
         boton.interactable = estado.Habilitado;
-        imagenBoton.color = estado.Habilitado ? ConstructorUI.ColorBoton : ConstructorUI.ColorBotonDeshabilitado;
+        if (estilo != null && estilo.TieneSprite)
+        {
+            imagenBoton.color = estado.Habilitado ? Color.white : new Color(0.55f, 0.55f, 0.55f, 1f);
+        }
+        else
+        {
+            imagenBoton.color = estado.Habilitado ? ConstructorUI.ColorBoton : ConstructorUI.ColorBotonDeshabilitado;
+        }
         textoBoton.text = estado.YaUsado ? "INTERCAMBIO USADO" : "INTERCAMBIAR POSICIÓN";
 
         // Si deja de ser posible usarlo (cambio el turno, por ejemplo), cierra la lista.
@@ -174,6 +199,7 @@ public class UIIntercambio : MonoBehaviour
                 contenedorOpciones, "Opcion" + opcion.IndiceJugador,
                 opcion.Nombre + "  (casillero " + opcion.Casillero + ")");
 
+            if (estilo != null) estilo.AplicarABoton(objeto);
             ConstructorUI.Centrar(objeto.GetComponent<RectTransform>(), new Vector2(540, alto), new Vector2(0, y));
             y -= alto + separacion;
 

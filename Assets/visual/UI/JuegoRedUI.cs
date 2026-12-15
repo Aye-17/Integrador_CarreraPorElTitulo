@@ -257,6 +257,7 @@ public class JuegoRedUI : MonoBehaviour
         {
             bloque.textoPregunta.gameObject.SetActive(true);
             bloque.textoPregunta.text = texto;
+            AjustarTextoPregunta(bloque.textoPregunta);
         }
 
         if (bloque.botonesOpciones != null && bloque.botonesOpciones.Length > 0)
@@ -278,6 +279,7 @@ public class JuegoRedUI : MonoBehaviour
                     textoBoton.text = (opciones != null && i < opciones.Length)
                         ? opciones[i]
                         : "";
+                    AjustarTextoBoton(textoBoton, boton);
                 }
 
                 boton.onClick.RemoveAllListeners();
@@ -303,6 +305,45 @@ public class JuegoRedUI : MonoBehaviour
         }
 
         IniciarTemporizador(bloque.textoTemporizador);
+    }
+
+    /// <summary>El texto de la opcion ocupa todo el boton y se achica si no entra.</summary>
+    private static void AjustarTextoBoton(TextMeshProUGUI texto, Button boton)
+    {
+        RectTransform rect = texto.rectTransform;
+
+        if (rect.parent == boton.transform)
+        {
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(12f, 6f);
+            rect.offsetMax = new Vector2(-12f, -6f);
+        }
+
+        texto.enableWordWrapping = true;
+        texto.alignment = TextAlignmentOptions.Center;
+        texto.enableAutoSizing = true;
+        texto.fontSizeMin = 14f;
+        texto.fontSizeMax = 36f;
+        texto.overflowMode = TextOverflowModes.Ellipsis;
+
+        // Los botones son claros: letra oscura y opaca para que se lea.
+        texto.color = new Color(0.08f, 0.08f, 0.1f, 1f);
+        texto.alpha = 1f;
+    }
+
+    /// <summary>La pregunta se achica si es larga y lleva contorno para leerse sobre el tablero.</summary>
+    private static void AjustarTextoPregunta(TextMeshProUGUI texto)
+    {
+        texto.enableWordWrapping = true;
+        texto.enableAutoSizing = true;
+        texto.fontSizeMin = 20f;
+        texto.fontSizeMax = Mathf.Max(texto.fontSize, 48f);
+        texto.overflowMode = TextOverflowModes.Ellipsis;
+
+        // Contorno oscuro para leer la pregunta sobre el tablero.
+        texto.outlineWidth = 0.25f;
+        texto.outlineColor = new Color32(0, 0, 0, 255);
     }
 
     private void DetenerEsperaPregunta()

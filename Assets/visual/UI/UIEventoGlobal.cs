@@ -10,6 +10,19 @@ using UnityEngine.UI;
 /// </summary>
 public class UIEventoGlobal : MonoBehaviour
 {
+    [Header("Aspecto: arrastrar un boton existente (ej. TIRAR DADO) para copiar su estilo")]
+    [SerializeField] private Button botonPlantilla;
+
+    [Header("Cartel (centro, debajo del panel de estadisticas)")]
+    [SerializeField] private Vector2 posicionCartel = new Vector2(0f, -290f);
+    [SerializeField] private Vector2 tamanoCartel = new Vector2(900f, 170f);
+
+    [Header("Indicador (derecha, debajo del panel de estadisticas)")]
+    [SerializeField] private Vector2 posicionIndicador = new Vector2(-30f, -290f);
+    [SerializeField] private Vector2 tamanoIndicador = new Vector2(400f, 60f);
+
+    private EstiloUI estilo;
+
     private const float SegundosCartel = 4.5f;
     private const float IntervaloRefresco = 0.2f;
 
@@ -34,6 +47,8 @@ public class UIEventoGlobal : MonoBehaviour
     {
         bool enRed = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
         fuente = enRed ? new FuenteEventosRed() : (IFuenteEventos)new FuenteEventosLocal();
+
+        estilo = EstiloUI.Desde(botonPlantilla);
 
         ConstruirInterfaz();
     }
@@ -71,14 +86,23 @@ public class UIEventoGlobal : MonoBehaviour
         rectCartel.anchorMin = new Vector2(0.5f, 1f);
         rectCartel.anchorMax = new Vector2(0.5f, 1f);
         rectCartel.pivot = new Vector2(0.5f, 1f);
-        rectCartel.sizeDelta = new Vector2(1100, 230);
-        rectCartel.anchoredPosition = new Vector2(0, -120);
+        rectCartel.sizeDelta = tamanoCartel;
+        rectCartel.anchoredPosition = posicionCartel;
 
-        tituloCartel = ConstructorUI.CrearTexto(cartel.transform, "Titulo", "", 64);
-        ConstructorUI.Centrar(tituloCartel.rectTransform, new Vector2(1050, 90), new Vector2(0, 60));
+        tituloCartel = ConstructorUI.CrearTexto(cartel.transform, "Titulo", "", 52);
+        ConstructorUI.Centrar(tituloCartel.rectTransform, new Vector2(860, 70), new Vector2(0, 45));
 
-        textoCartel = ConstructorUI.CrearTexto(cartel.transform, "Descripcion", "", 30);
-        ConstructorUI.Centrar(textoCartel.rectTransform, new Vector2(1000, 110), new Vector2(0, -45));
+        textoCartel = ConstructorUI.CrearTexto(cartel.transform, "Descripcion", "", 26);
+        ConstructorUI.Centrar(textoCartel.rectTransform, new Vector2(860, 80), new Vector2(0, -35));
+        textoCartel.enableAutoSizing = true;
+        textoCartel.fontSizeMin = 14f;
+        textoCartel.fontSizeMax = 26f;
+        if (estilo != null)
+        {
+            estilo.AplicarFondo(fondoCartel);
+            estilo.AplicarTexto(tituloCartel);
+            estilo.AplicarTexto(textoCartel);
+        }
 
         cartel.SetActive(false);
 
@@ -90,11 +114,16 @@ public class UIEventoGlobal : MonoBehaviour
         rectInd.anchorMin = new Vector2(1f, 1f);
         rectInd.anchorMax = new Vector2(1f, 1f);
         rectInd.pivot = new Vector2(1f, 1f);
-        rectInd.sizeDelta = new Vector2(420, 70);
-        rectInd.anchoredPosition = new Vector2(-30, -30);
+        rectInd.sizeDelta = tamanoIndicador;
+        rectInd.anchoredPosition = posicionIndicador;
 
-        textoIndicador = ConstructorUI.CrearTexto(indicador.transform, "Texto", "", 28);
+        textoIndicador = ConstructorUI.CrearTexto(indicador.transform, "Texto", "", 24);
         ConstructorUI.Estirar(textoIndicador.rectTransform);
+        if (estilo != null)
+        {
+            estilo.AplicarFondo(fondoIndicador);
+            estilo.AplicarTexto(textoIndicador);
+        }
 
         indicador.SetActive(false);
     }
@@ -137,8 +166,16 @@ public class UIEventoGlobal : MonoBehaviour
         ocultarCartelEn = Time.unscaledTime + SegundosCartel;
     }
 
-    private static Color ColorDe(TipoEventoGlobal tipo)
+    private Color ColorDe(TipoEventoGlobal tipo)
     {
-        return tipo == TipoEventoGlobal.Verano ? ColorVerano : ColorInvierno;
+        Color color = tipo == TipoEventoGlobal.Verano ? ColorVerano : ColorInvierno;
+
+        // Con el sprite del juego, el color solo tine el fondo para no perder el dibujo.
+        if (estilo != null && estilo.TieneSprite)
+        {
+            return Color.Lerp(Color.white, color, 0.6f);
+        }
+
+        return color;
     }
 }

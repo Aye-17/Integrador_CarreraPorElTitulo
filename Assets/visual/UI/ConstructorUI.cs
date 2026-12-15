@@ -3,6 +3,65 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>Ayudas para armar interfaz uGUI por codigo (canvas, paneles, textos y botones).</summary>
+/// <summary>Aspecto (sprite y fuente) copiado de un boton que ya existe en la escena.</summary>
+public class EstiloUI
+{
+    private Sprite sprite;
+    private Image.Type tipo;
+    private TMP_FontAsset fuente;
+    private Color colorTexto = Color.white;
+
+    public bool TieneSprite => sprite != null;
+
+    public static EstiloUI Desde(Button plantilla)
+    {
+        if (plantilla == null) return null;
+
+        EstiloUI estilo = new EstiloUI();
+
+        Image imagen = plantilla.GetComponent<Image>();
+        if (imagen != null && imagen.sprite != null)
+        {
+            estilo.sprite = imagen.sprite;
+            estilo.tipo = imagen.type == Image.Type.Simple ? Image.Type.Sliced : imagen.type;
+        }
+
+        TMP_Text texto = plantilla.GetComponentInChildren<TMP_Text>(true);
+        if (texto != null)
+        {
+            estilo.fuente = texto.font;
+            estilo.colorTexto = texto.color;
+        }
+
+        return estilo;
+    }
+
+    /// <summary>Pone el sprite de la plantilla. Devuelve true si habia uno.</summary>
+    public bool AplicarFondo(Image destino)
+    {
+        if (sprite == null) return false;
+
+        destino.sprite = sprite;
+        destino.type = tipo;
+        return true;
+    }
+
+    public void AplicarTexto(TMP_Text destino)
+    {
+        if (fuente != null) destino.font = fuente;
+        destino.color = colorTexto;
+    }
+
+    public void AplicarABoton(GameObject boton)
+    {
+        Image imagen = boton.GetComponent<Image>();
+        if (imagen != null && AplicarFondo(imagen)) imagen.color = Color.white;
+
+        TMP_Text texto = boton.GetComponentInChildren<TMP_Text>(true);
+        if (texto != null) AplicarTexto(texto);
+    }
+}
+
 public static class ConstructorUI
 {
     public static readonly Color ColorPanel = new Color(0.04f, 0.04f, 0.08f, 0.97f);
