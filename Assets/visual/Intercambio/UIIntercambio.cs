@@ -97,12 +97,8 @@ public class UIIntercambio : MonoBehaviour
         boton = botonObjeto.GetComponent<Button>();
         imagenBoton = botonObjeto.GetComponent<Image>();
         textoBoton = botonObjeto.GetComponentInChildren<TextMeshProUGUI>();
-        textoBoton.fontSize = tamanoLetraBoton;
-        textoBoton.enableWordWrapping = false;
-        textoBoton.enableAutoSizing = true;
-        textoBoton.fontSizeMax = tamanoLetraBoton;
-        textoBoton.fontSizeMin = 14f;
         if (estilo != null) estilo.AplicarABoton(botonObjeto);
+        AjustarTextoEnMarco(textoBoton, tamanoLetraBoton, 14f);
         boton.onClick.AddListener(AlPulsarBoton);
 
         // Panel de seleccion
@@ -125,6 +121,7 @@ public class UIIntercambio : MonoBehaviour
         GameObject cancelar = ConstructorUI.CrearBoton(panelSeleccion.transform, "Cancelar", "CANCELAR");
         ConstructorUI.Centrar(cancelar.GetComponent<RectTransform>(), new Vector2(260, 65), new Vector2(0, -210));
         if (estilo != null) estilo.AplicarABoton(cancelar);
+        AjustarTextoEnMarco(cancelar.GetComponentInChildren<TextMeshProUGUI>(), 28f, 12f);
         cancelar.GetComponent<Button>().onClick.AddListener(() => panelSeleccion.SetActive(false));
 
         panelSeleccion.SetActive(false);
@@ -138,6 +135,23 @@ public class UIIntercambio : MonoBehaviour
         rectAviso.sizeDelta = new Vector2(1400, 80);
         rectAviso.anchoredPosition = new Vector2(0, -40);
         textoAviso.gameObject.SetActive(false);
+    }
+
+    /// <summary>El texto queda dentro del marco del sprite (con margen) y se achica si no entra.</summary>
+    private static void AjustarTextoEnMarco(TextMeshProUGUI texto, float tamanoMax, float tamanoMin)
+    {
+        RectTransform rect = texto.rectTransform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = new Vector2(28f, 14f);
+        rect.offsetMax = new Vector2(-28f, -14f);
+
+        texto.enableWordWrapping = true;
+        texto.overflowMode = TextOverflowModes.Ellipsis;
+        texto.enableAutoSizing = true;
+        texto.fontSizeMin = tamanoMin;
+        texto.fontSizeMax = tamanoMax;
+        texto.alignment = TextAlignmentOptions.Center;
     }
 
     // ============================================================ Refresco
@@ -200,6 +214,7 @@ public class UIIntercambio : MonoBehaviour
                 opcion.Nombre + "  (casillero " + opcion.Casillero + ")");
 
             if (estilo != null) estilo.AplicarABoton(objeto);
+            AjustarTextoEnMarco(objeto.GetComponentInChildren<TextMeshProUGUI>(), 28f, 12f);
             ConstructorUI.Centrar(objeto.GetComponent<RectTransform>(), new Vector2(540, alto), new Vector2(0, y));
             y -= alto + separacion;
 

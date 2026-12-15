@@ -21,7 +21,7 @@ public class MiniJuegoManager : MonoBehaviour
     private const float IntervaloControlRed = 0.05f;
 
     [Header("Configuración del Pong")]
-    public int puntosParaGanar = 5;
+    public int puntosParaGanar = 3;
     public float velocidadPelota = 550f;
     public float velocidadPaleta = 650f;
 

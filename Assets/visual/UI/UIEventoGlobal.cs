@@ -15,7 +15,7 @@ public class UIEventoGlobal : MonoBehaviour
 
     [Header("Cartel (centro, debajo del panel de estadisticas)")]
     [SerializeField] private Vector2 posicionCartel = new Vector2(0f, -290f);
-    [SerializeField] private Vector2 tamanoCartel = new Vector2(900f, 170f);
+    [SerializeField] private Vector2 tamanoCartel = new Vector2(1000f, 220f);
 
     [Header("Indicador (derecha, debajo del panel de estadisticas)")]
     [SerializeField] private Vector2 posicionIndicador = new Vector2(-30f, -290f);
@@ -89,14 +89,24 @@ public class UIEventoGlobal : MonoBehaviour
         rectCartel.sizeDelta = tamanoCartel;
         rectCartel.anchoredPosition = posicionCartel;
 
+        // Titulo arriba y descripcion debajo, con margen para quedar dentro del marco.
         tituloCartel = ConstructorUI.CrearTexto(cartel.transform, "Titulo", "", 52);
-        ConstructorUI.Centrar(tituloCartel.rectTransform, new Vector2(860, 70), new Vector2(0, 45));
+        RectTransform rectTitulo = tituloCartel.rectTransform;
+        rectTitulo.anchorMin = new Vector2(0f, 1f);
+        rectTitulo.anchorMax = new Vector2(1f, 1f);
+        rectTitulo.pivot = new Vector2(0.5f, 1f);
+        rectTitulo.offsetMin = new Vector2(40f, -100f);
+        rectTitulo.offsetMax = new Vector2(-40f, -25f);
+        ConfigurarTexto(tituloCartel, 52f, 24f);
 
         textoCartel = ConstructorUI.CrearTexto(cartel.transform, "Descripcion", "", 26);
-        ConstructorUI.Centrar(textoCartel.rectTransform, new Vector2(860, 80), new Vector2(0, -35));
-        textoCartel.enableAutoSizing = true;
-        textoCartel.fontSizeMin = 14f;
-        textoCartel.fontSizeMax = 26f;
+        RectTransform rectDescripcion = textoCartel.rectTransform;
+        rectDescripcion.anchorMin = Vector2.zero;
+        rectDescripcion.anchorMax = Vector2.one;
+        rectDescripcion.offsetMin = new Vector2(40f, 25f);
+        rectDescripcion.offsetMax = new Vector2(-40f, -105f);
+        ConfigurarTexto(textoCartel, 26f, 12f);
+
         if (estilo != null)
         {
             estilo.AplicarFondo(fondoCartel);
@@ -118,7 +128,13 @@ public class UIEventoGlobal : MonoBehaviour
         rectInd.anchoredPosition = posicionIndicador;
 
         textoIndicador = ConstructorUI.CrearTexto(indicador.transform, "Texto", "", 24);
-        ConstructorUI.Estirar(textoIndicador.rectTransform);
+        RectTransform rectTextoInd = textoIndicador.rectTransform;
+        rectTextoInd.anchorMin = Vector2.zero;
+        rectTextoInd.anchorMax = Vector2.one;
+        rectTextoInd.offsetMin = new Vector2(24f, 10f);
+        rectTextoInd.offsetMax = new Vector2(-24f, -10f);
+        ConfigurarTexto(textoIndicador, 24f, 12f);
+
         if (estilo != null)
         {
             estilo.AplicarFondo(fondoIndicador);
@@ -126,6 +142,17 @@ public class UIEventoGlobal : MonoBehaviour
         }
 
         indicador.SetActive(false);
+    }
+
+    /// <summary>Texto que se achica para entrar en su caja en vez de salirse del marco.</summary>
+    private static void ConfigurarTexto(TextMeshProUGUI texto, float tamanoMax, float tamanoMin)
+    {
+        texto.enableWordWrapping = true;
+        texto.overflowMode = TextOverflowModes.Ellipsis;
+        texto.enableAutoSizing = true;
+        texto.fontSizeMin = tamanoMin;
+        texto.fontSizeMax = tamanoMax;
+        texto.alignment = TextAlignmentOptions.Center;
     }
 
     private void Refrescar()

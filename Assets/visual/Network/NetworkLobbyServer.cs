@@ -46,7 +46,7 @@ public class NetworkLobbyServer : NetworkBehaviour
     [SerializeField] private TextAsset archivoPreguntas;
     [SerializeField] private TextAsset archivoPreguntasJuegos;
     [SerializeField] private int cantidadCasilleros = 28;
-    [SerializeField] private int puntosParaGanarPong = 5;
+    [SerializeField] private int puntosParaGanarPong = 3;
     [SerializeField] private float velocidadPelotaPong = 550f;
     [SerializeField] private float velocidadPaletaPong = 650f;
 
