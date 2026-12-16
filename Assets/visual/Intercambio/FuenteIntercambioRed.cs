@@ -1,10 +1,9 @@
 using System;
 using Unity.Netcode;
 
-/// <summary>
-/// Intercambio en red: guarda lo que informa el servidor y envia el pedido por RPC.
-/// No decide nada: el servidor valida.
-/// </summary>
+
+/// Intercambio en red: guarda lo que informa el servidor y envia el pedido por RPC
+
 public class FuenteIntercambioRed : IFuenteIntercambio, IDisposable
 {
     public event Action<string> Aviso;

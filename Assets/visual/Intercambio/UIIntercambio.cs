@@ -5,11 +5,9 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Interfaz del intercambio de posiciones. Se arma por codigo: boton, lista de rivales y aviso.
-/// Funciona igual en local y en red; solo cambia la fuente de datos (IFuenteIntercambio).
-/// Poner una instancia en las escenas Juego y JuegoRed.
-/// </summary>
+
+/// Interfaz del intercambio de posiciones. Se arma por codigo: boton, lista de rivales y aviso
+
 public class UIIntercambio : MonoBehaviour
 {
     [Header("Aspecto: arrastrar un boton existente (ej. TIRAR DADO) para copiar su estilo")]
@@ -137,7 +135,7 @@ public class UIIntercambio : MonoBehaviour
         textoAviso.gameObject.SetActive(false);
     }
 
-    /// <summary>El texto queda dentro del marco del sprite (con margen) y se achica si no entra.</summary>
+    
     private static void AjustarTextoEnMarco(TextMeshProUGUI texto, float tamanoMax, float tamanoMin)
     {
         RectTransform rect = texto.rectTransform;
@@ -154,7 +152,7 @@ public class UIIntercambio : MonoBehaviour
         texto.alignment = TextAlignmentOptions.Center;
     }
 
-    // ============================================================ Refresco
+    // ============================================================ 
 
     private void Refrescar()
     {
@@ -179,7 +177,7 @@ public class UIIntercambio : MonoBehaviour
         }
         textoBoton.text = estado.YaUsado ? "INTERCAMBIO USADO" : "INTERCAMBIAR POSICIÓN";
 
-        // Si deja de ser posible usarlo (cambio el turno, por ejemplo), cierra la lista.
+        // Si deja de ser posible usarlo 
         if (!estado.Habilitado && panelSeleccion.activeSelf)
         {
             panelSeleccion.SetActive(false);

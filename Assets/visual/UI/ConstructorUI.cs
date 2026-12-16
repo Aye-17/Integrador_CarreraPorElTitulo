@@ -2,8 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Ayudas para armar interfaz uGUI por codigo (canvas, paneles, textos y botones).</summary>
-/// <summary>Aspecto (sprite y fuente) copiado de un boton que ya existe en la escena.</summary>
+/// Ayuda para armar la interfaz por codigo (canvas, paneles, textos y botones)
+
 public class EstiloUI
 {
     private Sprite sprite;
@@ -36,7 +36,7 @@ public class EstiloUI
         return estilo;
     }
 
-    /// <summary>Pone el sprite de la plantilla. Devuelve true si habia uno.</summary>
+    
     public bool AplicarFondo(Image destino)
     {
         if (sprite == null) return false;

@@ -3,11 +3,9 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Cartel que anuncia los eventos globales (Verano / Invierno) e indicador mientras estan activos.
-/// Se arma por codigo. Detecta el cambio de evento consultando la fuente (local o red).
-/// Poner una instancia en las escenas Juego y JuegoRed.
-/// </summary>
+
+/// Cartel que anuncia los eventos globales (Verano / Invierno) e indicador mientras estan activos
+
 public class UIEventoGlobal : MonoBehaviour
 {
     [Header("Aspecto: arrastrar un boton existente (ej. TIRAR DADO) para copiar su estilo")]
@@ -144,7 +142,7 @@ public class UIEventoGlobal : MonoBehaviour
         indicador.SetActive(false);
     }
 
-    /// <summary>Texto que se achica para entrar en su caja en vez de salirse del marco.</summary>
+    
     private static void ConfigurarTexto(TextMeshProUGUI texto, float tamanoMax, float tamanoMin)
     {
         texto.enableWordWrapping = true;
@@ -198,7 +196,7 @@ public class UIEventoGlobal : MonoBehaviour
     {
         Color color = tipo == TipoEventoGlobal.Verano ? ColorVerano : ColorInvierno;
 
-        // Con el sprite del juego, el color solo tine el fondo para no perder el dibujo.
+        
         if (estilo != null && estilo.TieneSprite)
         {
             return Color.Lerp(Color.white, color, 0.6f);

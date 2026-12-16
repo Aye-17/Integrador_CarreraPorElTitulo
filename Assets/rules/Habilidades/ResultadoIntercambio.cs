@@ -1,4 +1,4 @@
-/// <summary>Resultado de intentar intercambiar posiciones entre dos jugadores.</summary>
+/// Resultado de intentar intercambiar posiciones entre dos jugadores.
 public enum ResultadoIntercambio
 {
     Realizado,

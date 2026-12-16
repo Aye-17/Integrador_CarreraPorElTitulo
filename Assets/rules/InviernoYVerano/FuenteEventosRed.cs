@@ -1,4 +1,4 @@
-/// <summary>Evento global en red: lee lo que informo el servidor por RPC.</summary>
+///Evento global en red: lee lo que informo el servidor por RPC
 public class FuenteEventosRed : IFuenteEventos
 {
     private readonly EventosGlobalesRed red;

@@ -1,4 +1,4 @@
-/// <summary>Evento global en partida local: lo lee del ControladorPartida via GameManager.</summary>
+///Evento global en partida local: lo lee del ControladorPartida via GameManager
 public class FuenteEventosLocal : IFuenteEventos
 {
     public TipoEventoGlobal Consultar()

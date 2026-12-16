@@ -1,4 +1,4 @@
-/// <summary>Textos del intercambio. Sin dependencias del motor.</summary>
+/// Textos del intercambio. 
 public static class MensajesIntercambio
 {
     public static string Describir(ResultadoIntercambio resultado)

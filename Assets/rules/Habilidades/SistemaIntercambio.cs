@@ -1,10 +1,9 @@
 using System.Collections.Generic;
 
-/// <summary>
+
 /// Habilidad "Intercambio de posiciones": cada jugador puede, una vez por partida,
-/// cambiar su casillero con el de otro jugador.
-/// C# puro: no usa nada del motor. Lo comparten la partida local y la del servidor.
-/// </summary>
+/// cambiar su casillero con el de otro jugador
+
 public class SistemaIntercambio
 {
     private readonly int cantidadCasilleros;
@@ -24,7 +23,7 @@ public class SistemaIntercambio
         return ReglasJuego.UsosIntercambioPorJugador - usados;
     }
 
-    /// <summary>El jugador conserva el uso y no esta bloqueado (biblioteca o meta).</summary>
+    /// El jugador conserva el uso y no esta bloqueado
     public bool PuedeUsar(Jugador jugador)
     {
         if (jugador == null) return false;

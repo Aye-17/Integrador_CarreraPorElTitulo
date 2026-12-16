@@ -3,26 +3,23 @@ using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
 
-/// <summary>
-/// Capa de red del intercambio de posiciones. Va en el mismo GameObject que NetworkLobbyServer.
-/// Autoridad: el servidor. El cliente solo pide ("quiero intercambiar con X"); el servidor
-/// valida con PartidaServidor (Rules), modifica las posiciones y avisa a toda la sala.
-///
+
+/// Capa de red del intercambio de posiciones
 /// RPC usados:
 ///  - SolicitarIntercambioServerRpc  (cliente -> servidor)
 ///  - SolicitarDisponibilidadServerRpc (cliente -> servidor)
 ///  - IntercambioRealizadoClientRpc  (servidor -> sala: efecto visual + aviso)
 ///  - DisponibilidadActualizadaClientRpc (servidor -> sala: quien puede usarlo ahora)
-/// </summary>
+
 [RequireComponent(typeof(NetworkLobbyServer))]
 public class IntercambioRed : NetworkBehaviour
 {
     public static IntercambioRed Instance { get; private set; }
 
-    /// <summary>(clientIds en orden de jugador, puedeUsarAhora, yaUsaron)</summary>
+    ///(clientIds en orden de jugador, puedeUsarAhora, yaUsaron)
     public event Action<ulong[], bool[], bool[]> DisponibilidadRecibida;
 
-    /// <summary>(indiceSolicitante, indiceObjetivo, casilleroSolicitante, casilleroObjetivo, mensaje)</summary>
+    ///(indiceSolicitante, indiceObjetivo, casilleroSolicitante, casilleroObjetivo, mensaje)
     public event Action<int, int, int, int, string> IntercambioRealizado;
 
     private NetworkLobbyServer lobby;

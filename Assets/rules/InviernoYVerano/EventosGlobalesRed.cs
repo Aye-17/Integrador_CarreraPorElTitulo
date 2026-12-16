@@ -2,21 +2,17 @@ using System;
 using Unity.Netcode;
 using UnityEngine;
 
-/// <summary>
-/// Capa de red de los eventos globales. Va en el mismo GameObject que NetworkLobbyServer.
-/// Autoridad: el servidor. PartidaServidor (Rules) decide cuando empieza o termina un evento y
-/// aplica su efecto al mover las fichas. Esta clase solo avisa a los clientes para que lo muestren.
-///
+/// Capa de red de los eventos globales
 /// RPC usados:
 ///  - EventoGlobalActualizadoClientRpc (servidor -> sala): evento activo (cartel e indicador)
 ///  - SolicitarEventoActualServerRpc   (cliente -> servidor): consulta al cargar la escena
-/// </summary>
+
 [RequireComponent(typeof(NetworkLobbyServer))]
 public class EventosGlobalesRed : NetworkBehaviour
 {
     public static EventosGlobalesRed Instance { get; private set; }
 
-    /// <summary>Ultimo evento informado por el servidor.</summary>
+    ///Ultimo evento informado por el servidor
     public TipoEventoGlobal ActivoActual { get; private set; } = TipoEventoGlobal.Ninguno;
 
     public event Action<TipoEventoGlobal> EventoActualizado;
@@ -60,7 +56,7 @@ public class EventosGlobalesRed : NetworkBehaviour
         base.OnDestroy();
     }
 
-    /// <summary>Se usa al empezar una partida para no mostrar datos de la anterior.</summary>
+    ///Se usa al empezar una partida para no mostrar datos de la anterior
     public void ReiniciarLocal()
     {
         ActivoActual = TipoEventoGlobal.Ninguno;

@@ -884,7 +884,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   musicaFondo: {fileID: 8300000, guid: 1cfaafc163c93f9479ca851cb69ea392, type: 3}
-  volumenMusica: 0.086
+  volumenMusica: 0
   sonidoBoton: {fileID: 8300000, guid: 96551936d61c0dc4cb9ad7e2ed0603c7, type: 3}
   sonidoDado: {fileID: 8300000, guid: aadfaf735ddc65443a3e013341247f09, type: 3}
   sonidoCorrecto: {fileID: 8300000, guid: cf11f81d8d924a44c9310cbbcbce5fbb, type: 3}

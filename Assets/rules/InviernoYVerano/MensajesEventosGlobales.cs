@@ -1,4 +1,5 @@
-/// <summary>Textos de los eventos globales. Sin dependencias del motor.</summary>
+///Textos de los eventos globales
+
 public static class MensajesEventosGlobales
 {
     public static string Titulo(TipoEventoGlobal tipo)

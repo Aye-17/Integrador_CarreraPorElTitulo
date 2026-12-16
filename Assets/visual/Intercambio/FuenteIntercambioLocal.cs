@@ -1,6 +1,6 @@
 using System;
 
-/// <summary>Intercambio en partida local: consulta y ordena directamente al ControladorPartida.</summary>
+/// Intercambio en partida local: consulta y ordena directamente al ControladorPartida
 public class FuenteIntercambioLocal : IFuenteIntercambio
 {
     public event Action<string> Aviso;
